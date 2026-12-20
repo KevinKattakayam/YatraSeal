@@ -1,0 +1,13 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Local-only synthetic YatraSeal fixture; never deploy
+Resources:
+  SyntheticConflict:
+    Type: AWS::Serverless::Function
+    Properties:
+      Runtime: nodejs22.x
+      Architectures: [x86_64]
+      Handler: sam-local/adapter.handler
+      CodeUri: ./source
+      Timeout: 20
+      MemorySize: 256

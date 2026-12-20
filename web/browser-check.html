@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>YatraSeal browser check</title></head><body><h1>YatraSeal prototype browser check</h1><p>Read-only inspection of this browser's local demo queue. Run the app flow in another tab, then reload this page to inspect persisted events.</p><button id="check">Inspect IndexedDB</button><pre id="result" role="status"></pre><script type="module">
+const output = document.getElementById('result');
+const { workspaceKey, keyCacheKey } = await import('/workspace.js');
+document.getElementById('check').onclick = async () => {
+  try {
+    const db = await new Promise((resolve, reject) => { const r = indexedDB.open('yatraseal-prototype'); r.onupgradeneeded = () => r.transaction.abort(); r.onsuccess = () => resolve(r.result); r.onerror = () => reject(Error('Gate storage is not initialized; open the app first')); });
+    if (!db.objectStoreNames.contains('events') || !db.objectStoreNames.contains('settings')) throw Error('App stores missing');
+    const rows = await new Promise((resolve, reject) => { const r = db.transaction('events').objectStore('events').getAll(); r.onsuccess = () => resolve(r.result); r.onerror = () => reject(r.error); });
+    const readSetting = name => new Promise((resolve, reject) => { const r = db.transaction('settings').objectStore('settings').get(name); r.onsuccess = () => resolve(r.result); r.onerror = () => reject(r.error); });
+    const gate = {};
+    for (const id of ['A', 'B']) {
+      const workspace = await readSetting(workspaceKey(id));
+      const key = await readSetting(keyCacheKey(id));
+      gate[id] = { initialized: !!workspace, cachedPublicKey: !!key?.spki, closed: workspace?.closed === true, verified: rows.filter(e => e.gateId === id && e.kind === 'VERIFIED').length, manual: rows.filter(e => e.gateId === id && e.kind === 'MANUAL').length, pending: rows.filter(e => e.gateId === id && !e.synced).length, acceptedPassIds: rows.filter(e => e.gateId === id && e.kind === 'VERIFIED').map(e => e.passId) };
+    }
+    output.textContent = JSON.stringify({ serviceWorker: !!navigator.serviceWorker?.controller, gate }, null, 2);
+    db.close();
+  } catch (error) { output.textContent = `Browser check failed: ${error.message}`; }
+};
+</script></body></html>

@@ -1,0 +1,11 @@
+{
+  "schema":"YATRASEAL_V5_DURABLE_DEPARTURES",
+  "version":1,
+  "revision":1,
+  "departures":[
+    {"id":"DEMO-WINTER-001","capacity":20,"allocationVersion":1,"gates":[{"id":"A","allocation":12},{"id":"B","allocation":8}],"gateGroups":{"A":["A"],"B":["B"],"BOTH":["A","B"]},"unallocatedCentral":0,"origin":"ORIGIN","destination":"TRANSFER","timetable":{"departAt":0,"arrivalMin":30,"arrivalMax":50,"source":"DECLARED_SYNTHETIC"},"assistance":["ASSISTED"]},
+    {"id":"DEMO-RECOVERY-001","capacity":20,"allocationVersion":1,"gates":[{"id":"A","allocation":10},{"id":"B","allocation":7}],"gateGroups":{"A":["A"],"B":["B"],"BOTH":["A","B"]},"recoveryPool":3,"unallocatedCentral":0,"origin":"TRANSFER","destination":"DESTINATION","timetable":{"departAt":60,"arrivalMin":85,"arrivalMax":85,"source":"DECLARED_SYNTHETIC"},"assistance":["ASSISTED"]},
+    {"id":"DEMO-RECOVERY-002","capacity":20,"allocationVersion":1,"gates":[{"id":"A","allocation":10},{"id":"B","allocation":7}],"gateGroups":{"A":["A"],"B":["B"],"BOTH":["A","B"]},"recoveryPool":3,"unallocatedCentral":0,"origin":"TRANSFER","destination":"DESTINATION","timetable":{"departAt":75,"arrivalMin":100,"arrivalMax":100,"source":"DECLARED_SYNTHETIC"},"assistance":["ASSISTED"]}
+  ],
+  "connections":[{"from":"DEMO-WINTER-001","to":"DEMO-RECOVERY-001","minTransfer":10},{"from":"DEMO-WINTER-001","to":"DEMO-RECOVERY-002","minTransfer":10}]
+}

@@ -1,0 +1,12 @@
+# Third-party notices and review status
+
+- `web/vendor/qrcode.mjs` is an unmodified byte-for-byte copy of `qrcode-generator@2.0.4`'s `dist/qrcode.mjs`; its copyright is Kazuhiko Arase (2009), and its [MIT license](web/vendor/qrcode-generator-LICENSE) and source trademark notice are retained.
+- `web/vendor/jsQR.js` is an unmodified byte-for-byte copy of `jsqr@1.4.0`'s `dist/jsQR.js`; its [Apache 2.0 license](web/vendor/jsqr-LICENSE) is retained. No separate NOTICE was present in the exact release archive or upstream revision tree.
+- [QR provenance](docs/QR-PROVENANCE.md) records upstream revisions, hashes, comparisons, and limitations.
+- The application lockfile records 38 packages: 34 Apache-2.0, three MIT and one 0BSD. The [dependency inventory](docs/DEPENDENCY-INVENTORY.tsv) enumerates exact paths, versions and declared licenses and notes whether the clean installed package contains a license or notice file. Seven installed application dependency paths lacked a standalone license/notice filename; verify their upstream attribution and required notices before redistributing a built artifact.
+- The optional local SAM runtime setup downloads `aws-lambda-ric@4.0.2`, distributed under Apache 2.0. Its runtime dependency tree is now pinned in `sam-local/runtime/package-lock.json`, installed locally and not bundled in this repository. The lockfile records 101 packages: 56 MIT, 31 ISC, 10 BlueOak-1.0.0, three Apache-2.0 and one BSD-2-Clause. All 101 were installed in the local runtime image; four lacked a standalone license/notice filename in that image, as recorded in the inventory. Review upstream attribution and required notices before distributing the built image. npm deprecation metadata for `glob@10.5.0` includes a publicly listed maintainer contact; it remains in the lockfile for the owner to review before sharing.
+- The replacement `web/winter-shuttle.svg` consists of programmatic vector shapes created during this project preparation. The earlier image of unknown provenance is not included. The owner must confirm rights to all source and imagery before publication.
+
+The [package-by-package notice review](docs/DEPENDENCY-NOTICE-REVIEW.md) records the exact archive and lockfile checks, supported attribution, and unresolved distribution questions.
+
+The project's existing [MIT LICENSE](LICENSE) applies to project contributions only to the extent the contributors have the right to grant it; it does not replace third-party notices.

@@ -1,0 +1,11 @@
+# Architecture and operation
+
+Operator workbench → authenticated local application → SQLite transaction and durable receipts → V3 online-only handoff → enrolled gate and one-use signed challenge → server admission transaction → central assurance. Each configured departure has its own pool and each commitment retains its historical configuration identity. Exact retries use operation IDs. Advisory searches do not commit seats. An offline V2 right with unknown use remains unresolved; V2 recovery boarding is disabled.
+
+For a manual isolated SQLite demo, follow `test/v5e3-online-http.mjs` and `test/v5-local-startup.mjs`: an empty store lacks original signed closure/checkpoint evidence. Use random, distinct operator and gate tokens of at least 24 characters, an issuer key outside the repository, an isolated database and synthetic data. The standard JSON mode is `npm start`; its default local state is `.local/sync.json`. SQLite mode requires `YATRASEAL_REPOSITORY=sqlite`, `YATRASEAL_SQLITE_FILE`, `YATRASEAL_PRIVATE_KEY_FILE`, `YATRASEAL_OPERATOR_TOKEN`, and `YATRASEAL_GATE_TOKEN`. Never expose real credentials in a recording or repository.
+
+V1 and ordinary boarding use their own existing offline assumptions; local offline evidence is not automatically centrally reconciled. A restored SQLite backup remains quarantined: inspect it using the snapshot tool and the procedures in the source checkout; inspection cannot fence older writers or prove absence of later offline evidence. Do not release capacity based on a stale copy. The server clock is a deployment assumption, not proof of trusted offline time.
+
+## Local SAM fixture
+
+`sam-local/adapter.mjs` generates a synthetic issuer key and a fresh temporary local JSON repository, calls the real `createApplication` and `adaptLambda`, and submits a signed pass and two competing ordinary gate events. The local SAM function returns counts checked independently by `sam-local/assert-result.mjs`. This wrapper is not the production AWS handler: it never initializes AWS clients or Secrets Manager, and uses no DynamoDB. It is separate from the SQLite V3 recovery journey. The SAM runtime uses a Docker bridge; the fixture's Node socket guard is not an OS-level network sandbox. See [SAM setup](../sam-local/README.md) and [fresh evidence](../evidence/fresh-sam-candidate/README.md).

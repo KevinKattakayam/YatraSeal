@@ -1,0 +1,35 @@
+{
+  "name": "yatraseal-prototype",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check passenger-recovery.js && node --check passenger-recovery/verify.js && node --check passenger-recovery/report.js && node --check passenger-recovery/runner.mjs && node --check benchmark/counterfactual.js && node --check evidence/static-check.mjs && node --check counterfactual/view.js && node --check web/simulator.js && node --check test/simulator-view.test.js && node --check test/counterfactual-experiment.test.js && node --check counterfactual/experiment.js && node --check counterfactual/runner.mjs && node --check counterfactual/engine.js && node --check test/counterfactual.test.js && node --check optimization.js && node --check optimization/runner.mjs && node --check test/optimization.test.js && node --check web/planner.js && node --check server.js && node --check signed-reconciliation.js && node --check assurance.js && node --check issuer-key.js && node --check recovery-pass.js && node --check recovery-handoff.js && node --check web/recovery-protocol.js && node --check test/recovery-handoff.test.js && node --check test/browser-recovery-handoff.mjs && node --check application.js && node --check workflow.js && node --check lambda.js && node --check config.js && node --check accounting.js && node --check gate-identity.js && node --check device-registry.js && node --check recovery.js && node --check replacement.js && node --check replacement-format.js && node --check ownership.js && node --check signed-reconciliation.js && node --check capacity-transfer.js && node --check transfer-ledger.js && node --check assurance.js && node --check evidence.js && node --check report-html.js && node --check aws-repository.js && node --check web/app.js && node --check web/replacement-ui.js && node --check web/owned-store.js && node --check web/backend.js && node --check web/workspace.js && node --check web/qr.js && node --check web/lab.js && node --check web/sync-client.js && node --check shared.js && node --check web/sw.js && node --check sync-core.js && node --check local-repository.js && node --check resilience/runtime.js && node --check resilience/transfer-lab.js && node --check resilience/device-lab.js && node --check resilience/recovery-lab.js && node --check resilience/replacement-lab.js && node --check resilience/lab.js && node --check resilience/runner.js && node --check benchmark/runner.mjs && node --check evidence/verify.mjs && node --check aws/build.mjs && node --check aws/build-static.mjs && node --check aws/live-test.mjs && node --check web/presentation.js && node --check web/console-data.js && node --check web/evidence-page.js && node --check evidence/capture.mjs && node --check passenger-recovery/authorization.js && node --check passenger-recovery/authorization-harness.mjs && node --check benchmark/authorization.mjs && node --check benchmark/recovery-pass.mjs && node --check test/passenger-recovery-authorization.test.js && node --check aws-recovery-authorization.js && node --check aws/verify-package.mjs && node --check web/passenger-recovery-ops.js && node --check test/operator-access.test.js",
+    "test": "node --test test/*.test.js",
+    "test:resilience": "node resilience/runner.js",
+    "test:optimization": "node optimization/runner.mjs",
+    "benchmark": "node benchmark/runner.mjs",
+    "verify:evidence": "node evidence/verify.mjs",
+    "build:aws": "node aws/build.mjs",
+    "verify:aws-package": "node aws/verify-package.mjs",
+    "build:static": "node aws/build-static.mjs",
+    "test:aws:live": "node aws/live-test.mjs",
+    "capture:evidence": "node evidence/capture.mjs",
+    "test:counterfactual": "node counterfactual/runner.mjs",
+    "test:passenger-recovery": "node passenger-recovery/runner.mjs",
+    "test:recovery-authorization": "node --test test/passenger-recovery-authorization.test.js",
+    "test:recovery-authorization-invariants": "node passenger-recovery/authorization-harness.mjs",
+    "benchmark:recovery-authorization": "node benchmark/authorization.mjs",
+    "benchmark:recovery-pass": "node benchmark/recovery-pass.mjs",
+    "test:dynamodb-recovery-authorization": "node --test test/aws-repository.test.js",
+    "test:recovery-handoff": "node --test test/recovery-handoff.test.js",
+    "test:recovery-handoff-browser": "node test/browser-recovery-handoff.mjs",
+    "test:operator-access": "node --test test/operator-access.test.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.0.0",
+    "@aws-sdk/lib-dynamodb": "^3.0.0",
+    "@aws-sdk/client-secrets-manager": "^3.0.0",
+    "@aws-sdk/client-sfn": "^3.0.0"
+  }
+}

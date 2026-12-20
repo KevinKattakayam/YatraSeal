@@ -1,0 +1,14 @@
+UTC: 2026-12-20T12:55:51Z
+v22.23.2
+10.9.8
+Scratch filesystem: ext2/ext3
+Commands and exits:
+install: npm ci --no-audit --no-fund
+install exit=0
+startup: node test/v5-local-startup.mjs
+startup exit=0
+aws_package_build: npm run build:aws
+aws_package_build exit=0
+acceptance: bash test/v5e2-workstation-acceptance.sh
+acceptance exit=0
+Evidence: /PATH/TO/YatraSeal/evidence/review-bundle-multideparture-zx07d3r_/evidence/local-rc-apRbqmB6

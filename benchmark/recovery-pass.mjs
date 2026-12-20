@@ -1,0 +1,47 @@
+import { generateKeyPairSync, randomUUID, sign } from 'node:crypto';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { performance } from 'node:perf_hooks';
+import { LocalRepository } from '../local-repository.js';
+import { CONFIG } from '../config.js';
+import { canonical } from '../shared.js';
+import { createGateKeys, proveEnrollment, signHistoryEvent } from '../gate-identity.js';
+import { planPassengerRecovery } from '../passenger-recovery.js';
+import { recoveryIssuerKeyIdFor, verifyRecoveryPass } from '../recovery-pass.js';
+import { encodePass, decodePass } from '../web/qr.js';
+
+const now = Date.parse('2026-12-19T12:00:00.000Z'), at = new Date(now).toISOString();
+const issuer = generateKeyPairSync('ed25519'), publicPem = issuer.publicKey.export({ type: 'spki', format: 'pem' });
+const directory = await mkdtemp(join(tmpdir(), 'ys-recovery-pass-benchmark-'));
+const percent = (values, p) => values.slice().sort((a, b) => a - b)[Math.min(values.length - 1, Math.ceil(values.length * p) - 1)];
+const measure = async (fn, count) => { const values = []; for (let i = 0; i < count; i++) { const start = performance.now(); await fn(i); values.push(performance.now() - start); } return { completed: values.length, medianMs: percent(values, .5), p95Ms: values.length >= 20 ? percent(values, .95) : null }; };
+try {
+  const repo = new LocalRepository(join(directory, 'state.json'), CONFIG), passengerId = 'PAX-BENCH-001';
+  const gate = await createGateKeys(), challenge = await repo.createDeviceChallenge({ deviceId: randomUUID(), gateId: 'A', departureId: 'DEMO-WINTER-001' }, now);
+  let device = await repo.enrollDevice(challenge.challengeId, gate.publicKey, await proveEnrollment(challenge, gate.privateKey), now + 1);
+  const closure = await signHistoryEvent(device, gate.privateKey, 1, null, 'GATE_CLOSURE', { eventId: randomUUID(), closed: true });
+  await repo.applySignedBatch([closure], issuer.publicKey); device = await repo.getDevice(device.deviceId);
+  const departure = CONFIG.departures.find(d => d.id === 'DEMO-WINTER-001'), cp = { gateId: 'A', departureId: departure.id, allocationVersion: departure.allocationVersion, allocationRevision: 0, assigned: departure.gates.find(g => g.id === 'A').allocation, revision: 1, closed: true, physical: 0, verified: 0, manual: 0, observations: 0, pending: 0, pendingEventIds: [], eventIds: [], at };
+  const checkpoint = await signHistoryEvent(device, gate.privateKey, 2, closure.digest, 'CHECKPOINT', { eventId: randomUUID(), checkpoint: cp });
+  await repo.applySignedBatch([checkpoint], issuer.publicKey);
+  await repo.putCheckpoint({ ...cp, deviceId: device.deviceId, enrollmentRevision: 1, historyEventId: checkpoint.body.eventId, historySequence: 2, historyDigest: checkpoint.digest });
+  const passPayload = { version: 1, keyId: 'demo-1', passId: `YS-${randomUUID().replaceAll('-', '').slice(0, 20).toUpperCase()}`, departureId: departure.id, allocationVersion: 1, allowedGates: ['A'], expiresAt: now + 86400000, recoveryPassengerId: passengerId };
+  const original = { payload: passPayload, signature: sign(null, Buffer.from(canonical(passPayload)), issuer.privateKey).toString('base64') };
+  const evaluation = await repo.evaluatePassengerRecoveryEligibility({ entitlements: [{ passengerId, envelope: original }] }, publicPem, now);
+  const network = { departures: [{ id: 'DEMO-RECOVERY-001', locationId: 'KEDARNATH', departureAt: 500, deadline: 700, status: 'CONFIRMED', capacity: evaluation.capacity.available, confirmed: evaluation.capacity.available, reserved: 0, used: 0, assistance: ['WHEELCHAIR', 'MEDICAL'], walkMinutes: 0, travelMinutes: 30, risk: 1 }] };
+  const requests = [{ id: 'REQ-BENCH-001', passengerIds: [passengerId], origin: 'KEDARNATH', originalDepartureId: departure.id, readyAt: 100, maxWait: 1000, maxWalk: 0, maxTransferWait: 1000, reason: 'CANCELLED', groupPolicy: 'KEEP_TOGETHER', requiredAssistance: [] }];
+  const plan = planPassengerRecovery(network, requests), committed = await repo.authorizePassengerRecovery({ operationId: randomUUID(), expectedCapacityRevision: evaluation.capacity.revision, proposal: { network, requests, plan, evidenceRevisions: { [passengerId]: evaluation.entitlements[0].evidenceRevision } }, entitlements: [{ passengerId, envelope: original }] }, publicPem, at);
+  if (!committed.accepted) throw Error(`Benchmark setup authorization rejected: ${committed.errorCode}`);
+  const operationId = randomUUID(), request = { operationId, authorizationId: committed.authorizationId }, keyId = recoveryIssuerKeyIdFor(issuer.privateKey);
+  const start = performance.now(), issued = await repo.issuePassengerRecoveryPasses(request, issuer.privateKey, keyId, publicPem, now), issuanceMs = performance.now() - start;
+  if (!issued.accepted) throw Error(`Benchmark issuance rejected: ${issued.errorCode}`);
+  const envelope = issued.passes[0];
+  const verifyStats = await measure(() => verifyRecoveryPass(envelope, { [keyId]: publicPem }, now), 100);
+  const qrStats = await measure(() => { const decoded = decodePass(encodePass(envelope)); if (canonical(decoded) !== canonical(envelope)) throw Error('QR round trip mismatch'); }, 20);
+  const retryStats = await measure(() => repo.issuePassengerRecoveryPasses(request, issuer.privateKey, keyId, publicPem, now), 25);
+  const competing = await Promise.all(Array.from({ length: 12 }, () => repo.issuePassengerRecoveryPasses(request, issuer.privateKey, keyId, publicPem, now)));
+  const conflictStats = await measure(() => repo.issuePassengerRecoveryPasses({ operationId: randomUUID(), authorizationId: committed.authorizationId }, issuer.privateKey, keyId, publicPem, now), 10);
+  const state = await repo.read(), uniquePasses = Object.keys(state.recoveryPasses).length, capacity = state.passengerRecoveryAuthorizations[committed.authorizationId].capacity.seats;
+  console.log(JSON.stringify({ kind: 'LOCAL_RECOVERY_PASS_ISSUANCE_BENCHMARK', node: process.version, platform: process.platform, issuance: { completed: 1, accepted: issued.accepted, latencyMs: issuanceMs }, verification: verifyStats, qrEncodeDecode: qrStats, exactReplay: { ...retryStats, stablePass: competing.every(r => r.accepted && canonical(r.passes) === canonical(issued.passes)) }, concurrentExactRetry: { attempts: competing.length, successes: competing.filter(r => r.accepted).length, uniquePasses }, competingNewOperationIds: { ...conflictStats, expectedRejections: 10 }, capacity: { committedSeats: capacity, passCount: uniquePasses }, scope: 'Local single-process JSON repository, actual Ed25519 and QR utility calls; no DynamoDB performance claim.' }, null, 2));
+} finally { await rm(directory, { recursive: true, force: true }); }

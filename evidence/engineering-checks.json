@@ -1,0 +1,678 @@
+{
+  "schemaVersion": 2,
+  "kind": "retained local checks; not a live browser or AWS claim",
+  "generatedAt": "2026-12-19T06:47:05.145Z",
+  "runtime": {
+    "node": "v22.23.2",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "unitAndMockTests": {
+    "command": "npm test (node --test test/*.test.js)",
+    "exitCode": 0,
+    "durationMs": 3977.927,
+    "testFiles": 26,
+    "passed": 26,
+    "failed": 0,
+    "note": "Includes local and mock-backed AWS adapter tests; no live AWS service."
+  },
+  "syntaxCheck": {
+    "command": "npm run check",
+    "exitCode": 0,
+    "durationMs": 4480.987
+  },
+  "deterministicSimulation": {
+    "command": "npm run test:resilience (node resilience/runner.js)",
+    "exitCode": 0,
+    "durationMs": 1293.62,
+    "scenarios": [
+      {
+        "name": "normal",
+        "status": "PASS",
+        "passed": 6,
+        "total": 6,
+        "durationMs": 5.898
+      },
+      {
+        "name": "outage",
+        "status": "PASS",
+        "passed": 6,
+        "total": 6,
+        "durationMs": 19.538
+      },
+      {
+        "name": "local_duplicate",
+        "status": "PASS",
+        "passed": 6,
+        "total": 6,
+        "durationMs": 1.311
+      },
+      {
+        "name": "cross_gate",
+        "status": "PASS",
+        "passed": 6,
+        "total": 6,
+        "durationMs": 1.362
+      },
+      {
+        "name": "lost_ack",
+        "status": "PASS",
+        "passed": 6,
+        "total": 6,
+        "durationMs": 0.868
+      },
+      {
+        "name": "manual",
+        "status": "PASS",
+        "passed": 6,
+        "total": 6,
+        "durationMs": 0.331
+      },
+      {
+        "name": "wrong_gate",
+        "status": "PASS",
+        "passed": 5,
+        "total": 5,
+        "durationMs": 0.309
+      },
+      {
+        "name": "recovery",
+        "status": "PASS",
+        "passed": 6,
+        "total": 6,
+        "durationMs": 1.321
+      },
+      {
+        "name": "mixed",
+        "status": "PASS",
+        "passed": 325,
+        "total": 325,
+        "durationMs": 24.898
+      },
+      {
+        "name": "independent_partition",
+        "status": "PASS",
+        "passed": 6,
+        "total": 6,
+        "durationMs": 1.258
+      },
+      {
+        "name": "custom_partition",
+        "status": "PASS",
+        "passed": 6,
+        "total": 6,
+        "durationMs": 5.777
+      },
+      {
+        "name": "assurance_one_gate_offline",
+        "status": "PASS",
+        "passed": 5,
+        "total": 5,
+        "durationMs": 9.008
+      },
+      {
+        "name": "assurance_stale_checkpoint",
+        "status": "PASS",
+        "passed": 5,
+        "total": 5,
+        "durationMs": 9.621
+      },
+      {
+        "name": "assurance_retry",
+        "status": "PASS",
+        "passed": 5,
+        "total": 5,
+        "durationMs": 0.934
+      },
+      {
+        "name": "assurance_review",
+        "status": "PASS",
+        "passed": 5,
+        "total": 5,
+        "durationMs": 22.11
+      },
+      {
+        "name": "assurance_workflow_failure",
+        "status": "PASS",
+        "passed": 5,
+        "total": 5,
+        "durationMs": 19.762
+      },
+      {
+        "name": "assurance_event_mismatch",
+        "status": "PASS",
+        "passed": 5,
+        "total": 5,
+        "durationMs": 1.347
+      },
+      {
+        "name": "assurance_version_mismatch",
+        "status": "PASS",
+        "passed": 5,
+        "total": 5,
+        "durationMs": 1.058
+      },
+      {
+        "name": "assurance_evidence_tamper",
+        "status": "PASS",
+        "passed": 5,
+        "total": 5,
+        "durationMs": 8.947
+      },
+      {
+        "name": "transfer_success",
+        "status": "PASS",
+        "passed": 6,
+        "total": 6,
+        "durationMs": 35.562
+      },
+      {
+        "name": "transfer_source_offline",
+        "status": "PASS",
+        "passed": 3,
+        "total": 3,
+        "durationMs": 0.404
+      },
+      {
+        "name": "transfer_exhausted",
+        "status": "PASS",
+        "passed": 14,
+        "total": 14,
+        "durationMs": 1.006
+      },
+      {
+        "name": "transfer_admission_race",
+        "status": "PASS",
+        "passed": 15,
+        "total": 15,
+        "durationMs": 0.66
+      },
+      {
+        "name": "transfer_lost_surrender_ack",
+        "status": "PASS",
+        "passed": 8,
+        "total": 8,
+        "durationMs": 16.808
+      },
+      {
+        "name": "transfer_lost_grant_ack",
+        "status": "PASS",
+        "passed": 8,
+        "total": 8,
+        "durationMs": 19.698
+      },
+      {
+        "name": "transfer_duplicate_activation",
+        "status": "PASS",
+        "passed": 8,
+        "total": 8,
+        "durationMs": 17.831
+      },
+      {
+        "name": "transfer_repository_failure",
+        "status": "PASS",
+        "passed": 7,
+        "total": 7,
+        "durationMs": 8.739
+      },
+      {
+        "name": "transfer_target_offline",
+        "status": "PASS",
+        "passed": 5,
+        "total": 5,
+        "durationMs": 0.747
+      },
+      {
+        "name": "transfer_refresh",
+        "status": "PASS",
+        "passed": 8,
+        "total": 8,
+        "durationMs": 9.79
+      },
+      {
+        "name": "transfer_conflicting_requests",
+        "status": "PASS",
+        "passed": 4,
+        "total": 4,
+        "durationMs": 0.463
+      },
+      {
+        "name": "transfer_gate_closure",
+        "status": "PASS",
+        "passed": 7,
+        "total": 7,
+        "durationMs": 6.623
+      },
+      {
+        "name": "transfer_partial_recovery",
+        "status": "PASS",
+        "passed": 9,
+        "total": 9,
+        "durationMs": 15.673
+      },
+      {
+        "name": "transfer_mixed",
+        "status": "PASS",
+        "passed": 60,
+        "total": 60,
+        "durationMs": 24.7
+      },
+      {
+        "name": "device_enrollment",
+        "status": "PASS",
+        "passed": 1,
+        "total": 1,
+        "durationMs": 37.038
+      },
+      {
+        "name": "signed_offline_admission",
+        "status": "PASS",
+        "passed": 3,
+        "total": 3,
+        "durationMs": 22.706
+      },
+      {
+        "name": "signed_exact_retry",
+        "status": "PASS",
+        "passed": 1,
+        "total": 1,
+        "durationMs": 17.444
+      },
+      {
+        "name": "signed_invalid_signature",
+        "status": "PASS",
+        "passed": 1,
+        "total": 1,
+        "durationMs": 10.848
+      },
+      {
+        "name": "signed_payload_change",
+        "status": "PASS",
+        "passed": 1,
+        "total": 1,
+        "durationMs": 8.584
+      },
+      {
+        "name": "signed_unknown_device",
+        "status": "PASS",
+        "passed": 1,
+        "total": 1,
+        "durationMs": 14.747
+      },
+      {
+        "name": "signed_gate_scope",
+        "status": "PASS",
+        "passed": 1,
+        "total": 1,
+        "durationMs": 16.107
+      },
+      {
+        "name": "signed_sequence_gap",
+        "status": "PASS",
+        "passed": 1,
+        "total": 1,
+        "durationMs": 7.569
+      },
+      {
+        "name": "signed_history_divergence",
+        "status": "PASS",
+        "passed": 1,
+        "total": 1,
+        "durationMs": 9.212
+      },
+      {
+        "name": "signed_concurrent_creation",
+        "status": "PASS",
+        "passed": 1,
+        "total": 1,
+        "durationMs": 24.577
+      },
+      {
+        "name": "signed_lost_ack",
+        "status": "PASS",
+        "passed": 1,
+        "total": 1,
+        "durationMs": 13.803
+      },
+      {
+        "name": "signed_source_surrender",
+        "status": "PASS",
+        "passed": 1,
+        "total": 1,
+        "durationMs": 12.518
+      },
+      {
+        "name": "signed_target_activation",
+        "status": "PASS",
+        "passed": 1,
+        "total": 1,
+        "durationMs": 23.56
+      },
+      {
+        "name": "signed_invalid_checkpoint",
+        "status": "PASS",
+        "passed": 1,
+        "total": 1,
+        "durationMs": 12.412
+      },
+      {
+        "name": "signed_enrollment_revision",
+        "status": "PASS",
+        "passed": 1,
+        "total": 1,
+        "durationMs": 28.087
+      },
+      {
+        "name": "signed_retirement_history",
+        "status": "PASS",
+        "passed": 1,
+        "total": 1,
+        "durationMs": 9.195
+      },
+      {
+        "name": "signed_quarantine_offline",
+        "status": "PASS",
+        "passed": 1,
+        "total": 1,
+        "durationMs": 26.988
+      },
+      {
+        "name": "signed_mixed_seeded",
+        "status": "PASS",
+        "passed": 49,
+        "total": 49,
+        "durationMs": 326.019
+      },
+      {
+        "name": "recovery_temporary_disconnect",
+        "status": "PASS",
+        "passed": 2,
+        "total": 2,
+        "durationMs": 0.665
+      },
+      {
+        "name": "recovery_empty_device_failure",
+        "status": "PASS",
+        "passed": 2,
+        "total": 2,
+        "durationMs": 0.155
+      },
+      {
+        "name": "recovery_unknown_offline_admission",
+        "status": "PASS",
+        "passed": 2,
+        "total": 2,
+        "durationMs": 0.163
+      },
+      {
+        "name": "recovery_intact_history",
+        "status": "PASS",
+        "passed": 3,
+        "total": 3,
+        "durationMs": 14.129
+      },
+      {
+        "name": "recovery_missing_key",
+        "status": "PASS",
+        "passed": 2,
+        "total": 2,
+        "durationMs": 0.186
+      },
+      {
+        "name": "recovery_missing_storage",
+        "status": "PASS",
+        "passed": 2,
+        "total": 2,
+        "durationMs": 0.12
+      },
+      {
+        "name": "recovery_divergent_history",
+        "status": "PASS",
+        "passed": 2,
+        "total": 2,
+        "durationMs": 0.106
+      },
+      {
+        "name": "recovery_signed_retirement_required",
+        "status": "PASS",
+        "passed": 2,
+        "total": 2,
+        "durationMs": 0.084
+      },
+      {
+        "name": "recovery_unallocated_replacement_blocked",
+        "status": "PASS",
+        "passed": 2,
+        "total": 2,
+        "durationMs": 0.41
+      },
+      {
+        "name": "recovery_surrendered_replacement_blocked",
+        "status": "PASS",
+        "passed": 2,
+        "total": 2,
+        "durationMs": 0.377
+      },
+      {
+        "name": "recovery_uncertain_reassignment_blocked",
+        "status": "PASS",
+        "passed": 2,
+        "total": 2,
+        "durationMs": 0.112
+      },
+      {
+        "name": "recovery_exact_authorization_retry",
+        "status": "PASS",
+        "passed": 2,
+        "total": 2,
+        "durationMs": 0.139
+      },
+      {
+        "name": "recovery_lost_ack",
+        "status": "PASS",
+        "passed": 2,
+        "total": 2,
+        "durationMs": 0.12
+      },
+      {
+        "name": "recovery_late_evidence",
+        "status": "PASS",
+        "passed": 2,
+        "total": 2,
+        "durationMs": 0.057
+      },
+      {
+        "name": "recovery_pending_transfer",
+        "status": "PASS",
+        "passed": 2,
+        "total": 2,
+        "durationMs": 0.075
+      },
+      {
+        "name": "recovery_concurrent_requests",
+        "status": "PASS",
+        "passed": 2,
+        "total": 2,
+        "durationMs": 0.158
+      },
+      {
+        "name": "recovery_stale_epoch",
+        "status": "PASS",
+        "passed": 2,
+        "total": 2,
+        "durationMs": 0.04
+      },
+      {
+        "name": "recovery_blocks_reconciled",
+        "status": "PASS",
+        "passed": 2,
+        "total": 2,
+        "durationMs": 14.972
+      },
+      {
+        "name": "recovery_seeded_mixed",
+        "status": "PASS",
+        "passed": 41,
+        "total": 41,
+        "durationMs": 0.479
+      },
+      {
+        "name": "replacement_zero_enrollment",
+        "status": "PASS",
+        "passed": 2,
+        "total": 2,
+        "durationMs": 16.686
+      },
+      {
+        "name": "replacement_unallocated_reserved",
+        "status": "PASS",
+        "passed": 2,
+        "total": 2,
+        "durationMs": 9.8
+      },
+      {
+        "name": "replacement_default_no_capacity",
+        "status": "PASS",
+        "passed": 2,
+        "total": 2,
+        "durationMs": 10.538
+      },
+      {
+        "name": "replacement_uncertain_source_rejected",
+        "status": "PASS",
+        "passed": 2,
+        "total": 2,
+        "durationMs": 10.826
+      },
+      {
+        "name": "replacement_wrong_device",
+        "status": "PASS",
+        "passed": 2,
+        "total": 2,
+        "durationMs": 4.315
+      },
+      {
+        "name": "replacement_wrong_epoch",
+        "status": "PASS",
+        "passed": 2,
+        "total": 2,
+        "durationMs": 7.596
+      },
+      {
+        "name": "replacement_exact_grant_retry",
+        "status": "PASS",
+        "passed": 2,
+        "total": 2,
+        "durationMs": 11.561
+      },
+      {
+        "name": "replacement_double_funding_blocked",
+        "status": "PASS",
+        "passed": 2,
+        "total": 2,
+        "durationMs": 6.869
+      },
+      {
+        "name": "replacement_historical_owner_preserved",
+        "status": "PASS",
+        "passed": 2,
+        "total": 2,
+        "durationMs": 10.923
+      },
+      {
+        "name": "replacement_assurance_incomplete",
+        "status": "PASS",
+        "passed": 2,
+        "total": 2,
+        "durationMs": 29.362
+      },
+      {
+        "name": "replacement_signature_tamper",
+        "status": "PASS",
+        "passed": 2,
+        "total": 2,
+        "durationMs": 21.167
+      },
+      {
+        "name": "replacement_reservation_conserved",
+        "status": "PASS",
+        "passed": 2,
+        "total": 2,
+        "durationMs": 9.853
+      },
+      {
+        "name": "replacement_reserve_recovery_end_to_end",
+        "status": "PASS",
+        "passed": 15,
+        "total": 15,
+        "durationMs": 84.489
+      }
+    ]
+  },
+  "optimization": {
+    "command": "npm run test:optimization",
+    "exitCode": 0,
+    "durationMs": 6139.379,
+    "artifact": "evidence/optimization-results.json",
+    "sha256": "883c320a0303c018a11bf8b81e138814b00160c35d9b2eb4a4545665444edba8",
+    "cases": 11,
+    "generatedAt": "2026-12-19T06:47:11.060Z"
+  },
+  "counterfactual": {
+    "command": "npm run test:counterfactual",
+    "exitCode": 0,
+    "durationMs": 2947.794,
+    "artifact": "evidence/counterfactual-results.json",
+    "sha256": "fd551c042e8bdf0b4118187e43d43e23cc20db807bce876660fc3ab716614daf",
+    "counts": {
+      "traces": 60,
+      "strategyRuns": 360,
+      "completed": 360,
+      "incomplete": 0,
+      "infeasible": 0,
+      "validPairs": 360
+    },
+    "conservation": {
+      "checks": 21652,
+      "violations": 0
+    },
+    "generatedAt": "2026-12-19T06:47:07.782Z"
+  },
+  "passengerRecovery": {
+    "command": "npm run test:passenger-recovery",
+    "exitCode": 0,
+    "durationMs": 7205.446,
+    "artifact": "evidence/passenger-recovery-results.json",
+    "sha256": "55f06cd40e33635364f2d32974cc6b77d1af5a396f29b12e5c82abeba17c8ce4",
+    "runs": 360,
+    "failures": 0,
+    "generatedAt": "2026-12-19T06:47:12.127Z"
+  },
+  "benchmark": {
+    "command": "npm run benchmark",
+    "exitCode": 0,
+    "durationMs": 18075.482,
+    "artifact": "evidence/local-benchmark.json",
+    "sha256": "79b8f9bf12b8dcb9b90366c8fd965cc96f950ea9875243f20bfec37edba03cec",
+    "workloads": 4,
+    "generatedAt": "2026-12-19T06:47:23.102Z"
+  },
+  "staticFrontend": {
+    "build": {
+      "command": "npm run build:static",
+      "exitCode": 0,
+      "durationMs": 8030.318
+    },
+    "check": {
+      "command": "node evidence/static-check.mjs",
+      "exitCode": 0,
+      "durationMs": 37.239
+    }
+  },
+  "browser": {
+    "status": "NOT RUN"
+  },
+  "liveAws": {
+    "status": "NOT RUN"
+  }
+}

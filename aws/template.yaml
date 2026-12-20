@@ -1,0 +1,179 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: YatraSeal synthetic prototype reconciliation API and conflict review
+Parameters:
+  IssuerSecretArn:
+    Type: String
+    Description: Existing Secrets Manager secret ARN containing privateKeyPem, operatorToken and gateToken
+  FrontendOrigin:
+    Type: String
+    Description: Exact static frontend origin allowed by CORS
+  LogRetentionDays:
+    Type: Number
+    Default: 7
+    AllowedValues: [1, 3, 5, 7, 14, 30]
+Resources:
+  EventsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub '${AWS::StackName}-events'
+      BillingMode: PAY_PER_REQUEST
+      SSESpecification: { SSEEnabled: true }
+      AttributeDefinitions: [{ AttributeName: eventId, AttributeType: S }]
+      KeySchema: [{ AttributeName: eventId, KeyType: HASH }]
+  ClaimsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub '${AWS::StackName}-claims'
+      BillingMode: PAY_PER_REQUEST
+      SSESpecification: { SSEEnabled: true }
+      AttributeDefinitions: [{ AttributeName: claimKey, AttributeType: S }]
+      KeySchema: [{ AttributeName: claimKey, KeyType: HASH }]
+  FunctionLog:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${AWS::StackName}-api'
+      RetentionInDays: !Ref LogRetentionDays
+  WorkflowLog:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/vendedlogs/states/${AWS::StackName}-conflicts'
+      RetentionInDays: !Ref LogRetentionDays
+  ApiRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement: [{ Effect: Allow, Principal: { Service: lambda.amazonaws.com }, Action: sts:AssumeRole }]
+      Policies:
+        - PolicyName: yatraseal-api
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [dynamodb:GetItem, dynamodb:PutItem, dynamodb:UpdateItem, dynamodb:Scan, dynamodb:TransactWriteItems]
+                Resource: [!GetAtt EventsTable.Arn, !GetAtt ClaimsTable.Arn]
+              - Effect: Allow
+                Action: secretsmanager:GetSecretValue
+                Resource: !Ref IssuerSecretArn
+              - Effect: Allow
+                Action: states:StartExecution
+                Resource: !Sub 'arn:aws:states:${AWS::Region}:${AWS::AccountId}:stateMachine:${AWS::StackName}-conflicts'
+              - Effect: Allow
+                Action: states:SendTaskSuccess
+                Resource: '*'
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !Sub '${FunctionLog.Arn}:*'
+  ApiFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub '${AWS::StackName}-api'
+      Runtime: nodejs22.x
+      Handler: lambda.handler
+      Code: ../.aws-build
+      Role: !GetAtt ApiRole.Arn
+      Timeout: 15
+      MemorySize: 256
+      ReservedConcurrentExecutions: 5
+      Environment:
+        Variables:
+          YATRASEAL_EVENTS_TABLE: !Ref EventsTable
+          YATRASEAL_CLAIMS_TABLE: !Ref ClaimsTable
+          YATRASEAL_SECRET_ARN: !Ref IssuerSecretArn
+          YATRASEAL_RECOVERY_AUTHORIZATION_ENABLED: 'false'
+          YATRASEAL_STATE_MACHINE_ARN: !Sub 'arn:aws:states:${AWS::Region}:${AWS::AccountId}:stateMachine:${AWS::StackName}-conflicts'
+          YATRASEAL_ALLOWED_ORIGINS: !Ref FrontendOrigin
+  WorkflowRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement: [{ Effect: Allow, Principal: { Service: states.amazonaws.com }, Action: sts:AssumeRole }]
+      Policies:
+        - PolicyName: invoke-api-worker
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: lambda:InvokeFunction
+                Resource: !GetAtt ApiFunction.Arn
+              - Effect: Allow
+                Action: [logs:CreateLogDelivery, logs:GetLogDelivery, logs:UpdateLogDelivery, logs:DeleteLogDelivery, logs:ListLogDeliveries, logs:PutResourcePolicy, logs:DescribeResourcePolicies, logs:DescribeLogGroups]
+                Resource: '*'
+  ConflictWorkflow:
+    Type: AWS::StepFunctions::StateMachine
+    Properties:
+      StateMachineName: !Sub '${AWS::StackName}-conflicts'
+      StateMachineType: STANDARD
+      RoleArn: !GetAtt WorkflowRole.Arn
+      LoggingConfiguration:
+        Destinations:
+          - CloudWatchLogsLogGroup: { LogGroupArn: !GetAtt WorkflowLog.Arn }
+        IncludeExecutionData: false
+        Level: ERROR
+      DefinitionString: !Sub |
+        {"StartAt":"ValidateConflict","States":{"ValidateConflict":{"Type":"Task","Resource":"arn:aws:states:::lambda:invoke","Parameters":{"FunctionName":"${ApiFunction.Arn}","Payload":{"action":"validate","conflictId.$":"$.conflictId"}},"ResultPath":"$.validation","Next":"IsValid"},"IsValid":{"Type":"Choice","Choices":[{"Variable":"$.validation.Payload.valid","BooleanEquals":true,"Next":"WaitForOperator"}],"Default":"InvalidConflict"},"InvalidConflict":{"Type":"Fail","Cause":"Conflict record missing or invalid"},"WaitForOperator":{"Type":"Task","Resource":"arn:aws:states:::lambda:invoke.waitForTaskToken","Parameters":{"FunctionName":"${ApiFunction.Arn}","Payload":{"action":"wait","conflictId.$":"$.conflictId","taskToken.$":"$$.Task.Token"}},"ResultPath":"$.review","Next":"RecordAudit"},"RecordAudit":{"Type":"Task","Resource":"arn:aws:states:::lambda:invoke","Parameters":{"FunctionName":"${ApiFunction.Arn}","Payload":{"action":"audit","conflictId.$":"$.conflictId"}},"End":true}}}
+  HttpApi:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: !Sub '${AWS::StackName}-http'
+      ProtocolType: HTTP
+      CorsConfiguration:
+        AllowOrigins: [!Ref FrontendOrigin]
+        AllowMethods: [GET, POST, OPTIONS]
+        AllowHeaders: [content-type, x-demo-operator-token, x-demo-gate-token]
+  ApiIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref HttpApi
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt ApiFunction.Arn
+      PayloadFormatVersion: '2.0'
+  ApiRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref HttpApi
+      RouteKey: 'ANY /api/{proxy+}'
+      Target: !Sub 'integrations/${ApiIntegration}'
+  ApiStage:
+    Type: AWS::ApiGatewayV2::Stage
+    Properties:
+      ApiId: !Ref HttpApi
+      StageName: '$default'
+      AutoDeploy: true
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 5
+        ThrottlingRateLimit: 2
+  ApiInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref ApiFunction
+      Action: lambda:InvokeFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub 'arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${HttpApi}/*/*/api/*'
+  WorkflowRecoverySchedule:
+    Type: AWS::Events::Rule
+    Properties:
+      Description: Bounded retry of durable synthetic conflict workflow outbox
+      ScheduleExpression: rate(5 minutes)
+      State: ENABLED
+      Targets:
+        - Arn: !GetAtt ApiFunction.Arn
+          Id: recover-conflicts
+          Input: '{"action":"recover"}'
+  RecoveryInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref ApiFunction
+      Action: lambda:InvokeFunction
+      Principal: events.amazonaws.com
+      SourceArn: !GetAtt WorkflowRecoverySchedule.Arn
+Outputs:
+  ApiBaseUrl:
+    Value: !Sub 'https://${HttpApi}.execute-api.${AWS::Region}.amazonaws.com'
+  EventsTableName:
+    Value: !Ref EventsTable
+  ClaimsTableName:
+    Value: !Ref ClaimsTable
+  StateMachineArn:
+    Value: !Ref ConflictWorkflow

@@ -1,0 +1,1423 @@
+{
+  "kind": "local Node benchmark; not browser IndexedDB or AWS throughput",
+  "startedAt": "2026-12-19T10:11:56.732Z",
+  "generatedAt": "2026-12-19T10:12:18.764Z",
+  "node": "v22.23.2",
+  "platform": "linux",
+  "arch": "x64",
+  "memoryMb": 155,
+  "workloads": [
+    {
+      "workload": 20,
+      "operations": {
+        "ed25519": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 3.777,
+          "medianMs": 0.16630500000002257,
+          "p95Ms": 0.26168100000001004,
+          "samples": 20
+        },
+        "qrDecode": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 1976.231,
+          "medianMs": 88.520533,
+          "p95Ms": 141.04690900000003,
+          "samples": 20
+        },
+        "accounting": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 0.495,
+          "medianMs": 0.008027999999740132,
+          "p95Ms": 0.0821910000004209,
+          "samples": 20
+        },
+        "localSync": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 6.732,
+          "medianMs": 6.731549000000086,
+          "p95Ms": null,
+          "samples": 1
+        },
+        "exactRetry": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 1.409,
+          "medianMs": 1.408744000000297,
+          "p95Ms": null,
+          "samples": 1
+        },
+        "conflict": {
+          "completed": 1,
+          "failures": 0,
+          "durationMs": 0.532,
+          "medianMs": 0.5317370000002484,
+          "p95Ms": null,
+          "samples": 1
+        },
+        "evidence": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 15.653,
+          "medianMs": 0.5954369999999471,
+          "p95Ms": 1.1912269999997989,
+          "samples": 20
+        },
+        "transferValidation": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 0.381,
+          "medianMs": 0.008889999999610154,
+          "p95Ms": 0.011320999999952619,
+          "samples": 20
+        },
+        "sourceSurrender": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 0.95,
+          "medianMs": 0.022457000000031258,
+          "p95Ms": 0.13732500000014625,
+          "samples": 20
+        },
+        "grantActivation": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 8.562,
+          "medianMs": 0.40213900000026115,
+          "p95Ms": 0.5100170000000617,
+          "samples": 20
+        },
+        "transferRetry": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 1.129,
+          "medianMs": 0.04093800000009651,
+          "p95Ms": 0.13048699999990276,
+          "samples": 20
+        },
+        "transferRecovery": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 6.384,
+          "medianMs": 0.26892599999973754,
+          "p95Ms": 0.3594709999997576,
+          "samples": 20
+        },
+        "mixedTransfer": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 1.243,
+          "medianMs": 0.043729999999868596,
+          "p95Ms": 0.16054700000040611,
+          "samples": 20
+        },
+        "deviceSign": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 5.159,
+          "medianMs": 0.24716099999977814,
+          "p95Ms": 0.3815689999996721,
+          "samples": 20
+        },
+        "deviceVerify": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 9.504,
+          "medianMs": 0.4234110000002147,
+          "p95Ms": 0.6921099999999569,
+          "samples": 20
+        },
+        "eventHash": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 1.939,
+          "medianMs": 0.0770329999995738,
+          "p95Ms": 0.1579039999996894,
+          "samples": 20
+        },
+        "historyValidation": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 0.078,
+          "medianMs": 0.002674999999726424,
+          "p95Ms": 0.009602000000086264,
+          "samples": 20
+        },
+        "checkpointVerify": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 8.51,
+          "medianMs": 0.40852600000016537,
+          "p95Ms": 0.5958279999999831,
+          "samples": 20
+        },
+        "signedTransferVerify": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 8.399,
+          "medianMs": 0.3819819999998799,
+          "p95Ms": 0.616273000000092,
+          "samples": 20
+        },
+        "uncertaintyBounds": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 0.723,
+          "medianMs": 0.02010100000006787,
+          "p95Ms": 0.06584700000030352,
+          "samples": 20
+        },
+        "recoveryCase": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 1.702,
+          "medianMs": 0.05114400000002206,
+          "p95Ms": 0.2239399999998568,
+          "samples": 20
+        },
+        "recoveryEvidence": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 0.716,
+          "medianMs": 0.01941900000019814,
+          "p95Ms": 0.08365499999990789,
+          "samples": 20
+        },
+        "continuityPlan": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 0.3,
+          "medianMs": 0.006738999999924999,
+          "p95Ms": 0.055579999999736174,
+          "samples": 20
+        },
+        "recoveryAuthorization": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 0.609,
+          "medianMs": 0.016638999999941007,
+          "p95Ms": 0.09157699999968827,
+          "samples": 20
+        },
+        "replacementValidation": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 0.733,
+          "medianMs": 0.012980999999854248,
+          "p95Ms": 0.05273699999997916,
+          "samples": 20
+        },
+        "replacementReserve": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 3.641,
+          "medianMs": 0.1455599999999322,
+          "p95Ms": 0.30452299999979004,
+          "samples": 20
+        },
+        "replacementRetry": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 0.879,
+          "medianMs": 0.034372000000075786,
+          "p95Ms": 0.09159799999997631,
+          "samples": 20
+        },
+        "replacementSignature": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 6.847,
+          "medianMs": 0.31758799999988696,
+          "p95Ms": 0.4778550000000905,
+          "samples": 20
+        },
+        "replacementOwnership": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 0.291,
+          "medianMs": 0.008292999999866879,
+          "p95Ms": 0.028743000000304164,
+          "samples": 20
+        },
+        "replacementGrantDecision": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 0.617,
+          "medianMs": 0.011688000000049215,
+          "p95Ms": 0.11889500000006592,
+          "samples": 20
+        },
+        "replacementLocalAccounting": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 0.623,
+          "medianMs": 0.023646000000098866,
+          "p95Ms": 0.04893100000026607,
+          "samples": 20
+        },
+        "replacementCentralActivation": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 11.389,
+          "medianMs": 0.476846999999907,
+          "p95Ms": 0.840197000000444,
+          "samples": 20
+        },
+        "allocationOptimization": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 81.287,
+          "medianMs": 3.341083000000026,
+          "p95Ms": 6.300712000000033,
+          "samples": 20
+        }
+      },
+      "optimizerWorkload": {
+        "scenarioCount": 20,
+        "seed": 190021,
+        "candidateCount": 111,
+        "feasibleCandidateCount": 111,
+        "searchComplete": true,
+        "exact": true
+      }
+    },
+    {
+      "workload": 100,
+      "operations": {
+        "ed25519": {
+          "completed": 100,
+          "failures": 0,
+          "durationMs": 13.308,
+          "medianMs": 0.12884699999995064,
+          "p95Ms": 0.15762900000027003,
+          "samples": 100
+        },
+        "qrDecode": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 1622.183,
+          "medianMs": 80.55211400000007,
+          "p95Ms": 86.30948199999966,
+          "samples": 20
+        },
+        "accounting": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 0.246,
+          "medianMs": 0.011512000000038825,
+          "p95Ms": 0.012534999999843421,
+          "samples": 20
+        },
+        "localSync": {
+          "completed": 100,
+          "failures": 0,
+          "durationMs": 7.899,
+          "medianMs": 1.5122620000001916,
+          "p95Ms": null,
+          "samples": 5
+        },
+        "exactRetry": {
+          "completed": 100,
+          "failures": 0,
+          "durationMs": 6.272,
+          "medianMs": 1.0983500000002095,
+          "p95Ms": null,
+          "samples": 5
+        },
+        "conflict": {
+          "completed": 1,
+          "failures": 0,
+          "durationMs": 0.902,
+          "medianMs": 0.9024499999995896,
+          "p95Ms": null,
+          "samples": 1
+        },
+        "evidence": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 24.866,
+          "medianMs": 1.1683530000000246,
+          "p95Ms": 1.6177759999991395,
+          "samples": 20
+        },
+        "transferValidation": {
+          "completed": 100,
+          "failures": 0,
+          "durationMs": 1.276,
+          "medianMs": 0.011792000000241387,
+          "p95Ms": 0.02084500000000844,
+          "samples": 100
+        },
+        "sourceSurrender": {
+          "completed": 100,
+          "failures": 0,
+          "durationMs": 2.994,
+          "medianMs": 0.02912200000082521,
+          "p95Ms": 0.05293699999947421,
+          "samples": 100
+        },
+        "grantActivation": {
+          "completed": 100,
+          "failures": 0,
+          "durationMs": 49.591,
+          "medianMs": 0.4942169999994803,
+          "p95Ms": 0.7709589999994932,
+          "samples": 100
+        },
+        "transferRetry": {
+          "completed": 100,
+          "failures": 0,
+          "durationMs": 3.985,
+          "medianMs": 0.03993799999989278,
+          "p95Ms": 0.06654600000001665,
+          "samples": 100
+        },
+        "transferRecovery": {
+          "completed": 100,
+          "failures": 0,
+          "durationMs": 26.047,
+          "medianMs": 0.27706899999975576,
+          "p95Ms": 0.410822000000735,
+          "samples": 100
+        },
+        "mixedTransfer": {
+          "completed": 100,
+          "failures": 0,
+          "durationMs": 4.36,
+          "medianMs": 0.043381000000408676,
+          "p95Ms": 0.07316199999968376,
+          "samples": 100
+        },
+        "deviceSign": {
+          "completed": 100,
+          "failures": 0,
+          "durationMs": 32.322,
+          "medianMs": 0.3120539999999892,
+          "p95Ms": 0.5546919999997044,
+          "samples": 100
+        },
+        "deviceVerify": {
+          "completed": 100,
+          "failures": 0,
+          "durationMs": 56.746,
+          "medianMs": 0.581717000000026,
+          "p95Ms": 0.875159000000167,
+          "samples": 100
+        },
+        "eventHash": {
+          "completed": 100,
+          "failures": 0,
+          "durationMs": 10.447,
+          "medianMs": 0.0927849999998216,
+          "p95Ms": 0.19772699999975885,
+          "samples": 100
+        },
+        "historyValidation": {
+          "completed": 100,
+          "failures": 0,
+          "durationMs": 0.26,
+          "medianMs": 0.002357000000301923,
+          "p95Ms": 0.004173000000264437,
+          "samples": 100
+        },
+        "checkpointVerify": {
+          "completed": 100,
+          "failures": 0,
+          "durationMs": 54.651,
+          "medianMs": 0.5512019999996483,
+          "p95Ms": 0.8628109999999651,
+          "samples": 100
+        },
+        "signedTransferVerify": {
+          "completed": 100,
+          "failures": 0,
+          "durationMs": 53.617,
+          "medianMs": 0.5404820000003383,
+          "p95Ms": 0.8318179999996573,
+          "samples": 100
+        },
+        "uncertaintyBounds": {
+          "completed": 100,
+          "failures": 0,
+          "durationMs": 2.451,
+          "medianMs": 0.02516899999955058,
+          "p95Ms": 0.042000999999800115,
+          "samples": 100
+        },
+        "recoveryCase": {
+          "completed": 100,
+          "failures": 0,
+          "durationMs": 3.417,
+          "medianMs": 0.0337760000002163,
+          "p95Ms": 0.06273200000032375,
+          "samples": 100
+        },
+        "recoveryEvidence": {
+          "completed": 100,
+          "failures": 0,
+          "durationMs": 1.199,
+          "medianMs": 0.01228499999979249,
+          "p95Ms": 0.01933199999984936,
+          "samples": 100
+        },
+        "continuityPlan": {
+          "completed": 100,
+          "failures": 0,
+          "durationMs": 0.591,
+          "medianMs": 0.006054000000403903,
+          "p95Ms": 0.00791300000037154,
+          "samples": 100
+        },
+        "recoveryAuthorization": {
+          "completed": 100,
+          "failures": 0,
+          "durationMs": 1.058,
+          "medianMs": 0.010530999999900814,
+          "p95Ms": 0.017131000000517815,
+          "samples": 100
+        },
+        "replacementValidation": {
+          "completed": 100,
+          "failures": 0,
+          "durationMs": 1.556,
+          "medianMs": 0.016330999999809137,
+          "p95Ms": 0.023787999999512977,
+          "samples": 100
+        },
+        "replacementReserve": {
+          "completed": 100,
+          "failures": 0,
+          "durationMs": 15.044,
+          "medianMs": 0.16323800000009214,
+          "p95Ms": 0.2379819999996471,
+          "samples": 100
+        },
+        "replacementRetry": {
+          "completed": 100,
+          "failures": 0,
+          "durationMs": 2.755,
+          "medianMs": 0.029768999999760126,
+          "p95Ms": 0.04576100000031147,
+          "samples": 100
+        },
+        "replacementSignature": {
+          "completed": 100,
+          "failures": 0,
+          "durationMs": 40.987,
+          "medianMs": 0.3913940000002185,
+          "p95Ms": 0.6069870000001174,
+          "samples": 100
+        },
+        "replacementOwnership": {
+          "completed": 100,
+          "failures": 0,
+          "durationMs": 0.88,
+          "medianMs": 0.0075590000005831826,
+          "p95Ms": 0.01456400000006397,
+          "samples": 100
+        },
+        "replacementGrantDecision": {
+          "completed": 100,
+          "failures": 0,
+          "durationMs": 1.096,
+          "medianMs": 0.01195000000006985,
+          "p95Ms": 0.015197000000625849,
+          "samples": 100
+        },
+        "replacementLocalAccounting": {
+          "completed": 100,
+          "failures": 0,
+          "durationMs": 1.356,
+          "medianMs": 0.01410200000009354,
+          "p95Ms": 0.021054999999250867,
+          "samples": 100
+        },
+        "replacementCentralActivation": {
+          "completed": 100,
+          "failures": 0,
+          "durationMs": 62.796,
+          "medianMs": 0.6266869999999471,
+          "p95Ms": 0.9598780000005718,
+          "samples": 100
+        },
+        "allocationOptimization": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 155.287,
+          "medianMs": 7.63332999999966,
+          "p95Ms": 9.292829999999867,
+          "samples": 20
+        }
+      },
+      "optimizerWorkload": {
+        "scenarioCount": 100,
+        "seed": 190101,
+        "candidateCount": 111,
+        "feasibleCandidateCount": 111,
+        "searchComplete": true,
+        "exact": true
+      }
+    },
+    {
+      "workload": 500,
+      "operations": {
+        "ed25519": {
+          "completed": 500,
+          "failures": 0,
+          "durationMs": 65.891,
+          "medianMs": 0.12654699999984587,
+          "p95Ms": 0.16675300000042625,
+          "samples": 500
+        },
+        "qrDecode": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 1548.042,
+          "medianMs": 76.53110399999969,
+          "p95Ms": 80.48617299999933,
+          "samples": 20
+        },
+        "accounting": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 1.489,
+          "medianMs": 0.05056400000012218,
+          "p95Ms": 0.16184900000007474,
+          "samples": 20
+        },
+        "localSync": {
+          "completed": 500,
+          "failures": 0,
+          "durationMs": 88.327,
+          "medianMs": 2.993601000000126,
+          "p95Ms": 6.225720999999794,
+          "samples": 25
+        },
+        "exactRetry": {
+          "completed": 500,
+          "failures": 0,
+          "durationMs": 145.723,
+          "medianMs": 4.381046000000424,
+          "p95Ms": 11.427378999999746,
+          "samples": 25
+        },
+        "conflict": {
+          "completed": 1,
+          "failures": 0,
+          "durationMs": 7.309,
+          "medianMs": 7.309350999999879,
+          "p95Ms": null,
+          "samples": 1
+        },
+        "evidence": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 117.558,
+          "medianMs": 5.594758999999613,
+          "p95Ms": 6.947897000000012,
+          "samples": 20
+        },
+        "transferValidation": {
+          "completed": 500,
+          "failures": 0,
+          "durationMs": 4.012,
+          "medianMs": 0.007334999999329739,
+          "p95Ms": 0.014189999999871361,
+          "samples": 500
+        },
+        "sourceSurrender": {
+          "completed": 500,
+          "failures": 0,
+          "durationMs": 12.857,
+          "medianMs": 0.025319000000308733,
+          "p95Ms": 0.04701700000077835,
+          "samples": 500
+        },
+        "grantActivation": {
+          "completed": 500,
+          "failures": 0,
+          "durationMs": 236.493,
+          "medianMs": 0.481631999999081,
+          "p95Ms": 0.7810860000008688,
+          "samples": 500
+        },
+        "transferRetry": {
+          "completed": 500,
+          "failures": 0,
+          "durationMs": 19.469,
+          "medianMs": 0.03716999999960535,
+          "p95Ms": 0.07824099999925238,
+          "samples": 500
+        },
+        "transferRecovery": {
+          "completed": 500,
+          "failures": 0,
+          "durationMs": 123.112,
+          "medianMs": 0.2370039999987057,
+          "p95Ms": 0.4129609999999957,
+          "samples": 500
+        },
+        "mixedTransfer": {
+          "completed": 500,
+          "failures": 0,
+          "durationMs": 16.338,
+          "medianMs": 0.033144999999422,
+          "p95Ms": 0.057763999999224325,
+          "samples": 500
+        },
+        "deviceSign": {
+          "completed": 500,
+          "failures": 0,
+          "durationMs": 163.985,
+          "medianMs": 0.30271600000014587,
+          "p95Ms": 0.6431919999995444,
+          "samples": 500
+        },
+        "deviceVerify": {
+          "completed": 500,
+          "failures": 0,
+          "durationMs": 281.334,
+          "medianMs": 0.5423620000001392,
+          "p95Ms": 0.9981669999997393,
+          "samples": 500
+        },
+        "eventHash": {
+          "completed": 500,
+          "failures": 0,
+          "durationMs": 56.467,
+          "medianMs": 0.08820900000137044,
+          "p95Ms": 0.26514599999973143,
+          "samples": 500
+        },
+        "historyValidation": {
+          "completed": 500,
+          "failures": 0,
+          "durationMs": 1.395,
+          "medianMs": 0.002448999999614898,
+          "p95Ms": 0.005055000001448207,
+          "samples": 500
+        },
+        "checkpointVerify": {
+          "completed": 500,
+          "failures": 0,
+          "durationMs": 268.257,
+          "medianMs": 0.5042030000004161,
+          "p95Ms": 0.96871099999953,
+          "samples": 500
+        },
+        "signedTransferVerify": {
+          "completed": 500,
+          "failures": 0,
+          "durationMs": 270.373,
+          "medianMs": 0.515240000000631,
+          "p95Ms": 0.9541520000002492,
+          "samples": 500
+        },
+        "uncertaintyBounds": {
+          "completed": 500,
+          "failures": 0,
+          "durationMs": 12.447,
+          "medianMs": 0.024209000000155356,
+          "p95Ms": 0.04159399999844027,
+          "samples": 500
+        },
+        "recoveryCase": {
+          "completed": 500,
+          "failures": 0,
+          "durationMs": 16.251,
+          "medianMs": 0.03116799999952491,
+          "p95Ms": 0.055645999999796913,
+          "samples": 500
+        },
+        "recoveryEvidence": {
+          "completed": 500,
+          "failures": 0,
+          "durationMs": 5.131,
+          "medianMs": 0.009705999998914194,
+          "p95Ms": 0.017778999999791267,
+          "samples": 500
+        },
+        "continuityPlan": {
+          "completed": 500,
+          "failures": 0,
+          "durationMs": 2.843,
+          "medianMs": 0.005500999999640044,
+          "p95Ms": 0.009657000000515836,
+          "samples": 500
+        },
+        "recoveryAuthorization": {
+          "completed": 500,
+          "failures": 0,
+          "durationMs": 4.533,
+          "medianMs": 0.008515000000443251,
+          "p95Ms": 0.015115000000150758,
+          "samples": 500
+        },
+        "replacementValidation": {
+          "completed": 500,
+          "failures": 0,
+          "durationMs": 7.581,
+          "medianMs": 0.014734999999745924,
+          "p95Ms": 0.02388000000064494,
+          "samples": 500
+        },
+        "replacementReserve": {
+          "completed": 500,
+          "failures": 0,
+          "durationMs": 72.866,
+          "medianMs": 0.14248200000020006,
+          "p95Ms": 0.2368320000005042,
+          "samples": 500
+        },
+        "replacementRetry": {
+          "completed": 500,
+          "failures": 0,
+          "durationMs": 14.852,
+          "medianMs": 0.027000999999472697,
+          "p95Ms": 0.05547200000000885,
+          "samples": 500
+        },
+        "replacementSignature": {
+          "completed": 500,
+          "failures": 0,
+          "durationMs": 192.904,
+          "medianMs": 0.3956029999990278,
+          "p95Ms": 0.6161919999995007,
+          "samples": 500
+        },
+        "replacementOwnership": {
+          "completed": 500,
+          "failures": 0,
+          "durationMs": 4.396,
+          "medianMs": 0.007400000000416185,
+          "p95Ms": 0.017383000000336324,
+          "samples": 500
+        },
+        "replacementGrantDecision": {
+          "completed": 500,
+          "failures": 0,
+          "durationMs": 5.378,
+          "medianMs": 0.010406999999759137,
+          "p95Ms": 0.01749999999992724,
+          "samples": 500
+        },
+        "replacementLocalAccounting": {
+          "completed": 500,
+          "failures": 0,
+          "durationMs": 6.081,
+          "medianMs": 0.011355999999068445,
+          "p95Ms": 0.022221999999601394,
+          "samples": 500
+        },
+        "replacementCentralActivation": {
+          "completed": 500,
+          "failures": 0,
+          "durationMs": 308.091,
+          "medianMs": 0.6030170000012731,
+          "p95Ms": 1.0465220000005502,
+          "samples": 500
+        },
+        "allocationOptimization": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 654.407,
+          "medianMs": 31.32796899999994,
+          "p95Ms": 38.80528299999969,
+          "samples": 20
+        }
+      },
+      "optimizerWorkload": {
+        "scenarioCount": 500,
+        "seed": 190501,
+        "candidateCount": 111,
+        "feasibleCandidateCount": 111,
+        "searchComplete": true,
+        "exact": true
+      }
+    },
+    {
+      "workload": 1000,
+      "operations": {
+        "ed25519": {
+          "completed": 1000,
+          "failures": 0,
+          "durationMs": 138.739,
+          "medianMs": 0.12538099999983388,
+          "p95Ms": 0.22636699999929988,
+          "samples": 1000
+        },
+        "qrDecode": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 1590.419,
+          "medianMs": 78.08129499999995,
+          "p95Ms": 85.96418400000039,
+          "samples": 20
+        },
+        "accounting": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 1.694,
+          "medianMs": 0.07445199999892793,
+          "p95Ms": 0.1549410000006901,
+          "samples": 20
+        },
+        "localSync": {
+          "completed": 1000,
+          "failures": 0,
+          "durationMs": 295.091,
+          "medianMs": 4.393851000000723,
+          "p95Ms": 15.938229000001229,
+          "samples": 50
+        },
+        "exactRetry": {
+          "completed": 1000,
+          "failures": 0,
+          "durationMs": 514.22,
+          "medianMs": 8.972219999999652,
+          "p95Ms": 15.192651000001206,
+          "samples": 50
+        },
+        "conflict": {
+          "completed": 1,
+          "failures": 0,
+          "durationMs": 8.521,
+          "medianMs": 8.520973999999114,
+          "p95Ms": null,
+          "samples": 1
+        },
+        "evidence": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 217.707,
+          "medianMs": 10.506475000000137,
+          "p95Ms": 12.355688999999984,
+          "samples": 20
+        },
+        "transferValidation": {
+          "completed": 1000,
+          "failures": 0,
+          "durationMs": 9.289,
+          "medianMs": 0.009206999999150867,
+          "p95Ms": 0.015444000000570668,
+          "samples": 1000
+        },
+        "sourceSurrender": {
+          "completed": 1000,
+          "failures": 0,
+          "durationMs": 29.581,
+          "medianMs": 0.028937999999470776,
+          "p95Ms": 0.05060000000230502,
+          "samples": 1000
+        },
+        "grantActivation": {
+          "completed": 1000,
+          "failures": 0,
+          "durationMs": 555.83,
+          "medianMs": 0.5905349999993632,
+          "p95Ms": 0.7894870000000083,
+          "samples": 1000
+        },
+        "transferRetry": {
+          "completed": 1000,
+          "failures": 0,
+          "durationMs": 47.988,
+          "medianMs": 0.04638799999884213,
+          "p95Ms": 0.07963100000051782,
+          "samples": 1000
+        },
+        "transferRecovery": {
+          "completed": 1000,
+          "failures": 0,
+          "durationMs": 286.502,
+          "medianMs": 0.2941109999992477,
+          "p95Ms": 0.4769190000006347,
+          "samples": 1000
+        },
+        "mixedTransfer": {
+          "completed": 1000,
+          "failures": 0,
+          "durationMs": 34.282,
+          "medianMs": 0.03475799999796436,
+          "p95Ms": 0.05843200000163051,
+          "samples": 1000
+        },
+        "deviceSign": {
+          "completed": 1000,
+          "failures": 0,
+          "durationMs": 380.65,
+          "medianMs": 0.39015800000197487,
+          "p95Ms": 0.6346329999996669,
+          "samples": 1000
+        },
+        "deviceVerify": {
+          "completed": 1000,
+          "failures": 0,
+          "durationMs": 652.943,
+          "medianMs": 0.6827979999998206,
+          "p95Ms": 0.9835409999996045,
+          "samples": 1000
+        },
+        "eventHash": {
+          "completed": 1000,
+          "failures": 0,
+          "durationMs": 134.105,
+          "medianMs": 0.12570900000173424,
+          "p95Ms": 0.2761690000006638,
+          "samples": 1000
+        },
+        "historyValidation": {
+          "completed": 1000,
+          "failures": 0,
+          "durationMs": 3.433,
+          "medianMs": 0.003238999999666703,
+          "p95Ms": 0.005402000000685803,
+          "samples": 1000
+        },
+        "checkpointVerify": {
+          "completed": 1000,
+          "failures": 0,
+          "durationMs": 630.667,
+          "medianMs": 0.655203000000256,
+          "p95Ms": 0.9644160000007105,
+          "samples": 1000
+        },
+        "signedTransferVerify": {
+          "completed": 1000,
+          "failures": 0,
+          "durationMs": 628.866,
+          "medianMs": 0.6529140000002371,
+          "p95Ms": 0.9596070000006875,
+          "samples": 1000
+        },
+        "uncertaintyBounds": {
+          "completed": 1000,
+          "failures": 0,
+          "durationMs": 30.656,
+          "medianMs": 0.03077800000028219,
+          "p95Ms": 0.04837200000110897,
+          "samples": 1000
+        },
+        "recoveryCase": {
+          "completed": 1000,
+          "failures": 0,
+          "durationMs": 37.849,
+          "medianMs": 0.038582000001042616,
+          "p95Ms": 0.06087099999967904,
+          "samples": 1000
+        },
+        "recoveryEvidence": {
+          "completed": 1000,
+          "failures": 0,
+          "durationMs": 11.869,
+          "medianMs": 0.01202999999804888,
+          "p95Ms": 0.017980999997234903,
+          "samples": 1000
+        },
+        "continuityPlan": {
+          "completed": 1000,
+          "failures": 0,
+          "durationMs": 6.839,
+          "medianMs": 0.0068249999967520125,
+          "p95Ms": 0.0103819999985717,
+          "samples": 1000
+        },
+        "recoveryAuthorization": {
+          "completed": 1000,
+          "failures": 0,
+          "durationMs": 10.426,
+          "medianMs": 0.009928999999829102,
+          "p95Ms": 0.01641599999857135,
+          "samples": 1000
+        },
+        "replacementValidation": {
+          "completed": 1000,
+          "failures": 0,
+          "durationMs": 14.326,
+          "medianMs": 0.013095999998768093,
+          "p95Ms": 0.02342500000304426,
+          "samples": 1000
+        },
+        "replacementReserve": {
+          "completed": 1000,
+          "failures": 0,
+          "durationMs": 169.45,
+          "medianMs": 0.17544199999974808,
+          "p95Ms": 0.2560249999987718,
+          "samples": 1000
+        },
+        "replacementRetry": {
+          "completed": 1000,
+          "failures": 0,
+          "durationMs": 31.191,
+          "medianMs": 0.03081199999905948,
+          "p95Ms": 0.05411399999866262,
+          "samples": 1000
+        },
+        "replacementSignature": {
+          "completed": 1000,
+          "failures": 0,
+          "durationMs": 459.74,
+          "medianMs": 0.4767309999988356,
+          "p95Ms": 0.6566250000032596,
+          "samples": 1000
+        },
+        "replacementOwnership": {
+          "completed": 1000,
+          "failures": 0,
+          "durationMs": 10.492,
+          "medianMs": 0.008745999999518972,
+          "p95Ms": 0.01845300000059069,
+          "samples": 1000
+        },
+        "replacementGrantDecision": {
+          "completed": 1000,
+          "failures": 0,
+          "durationMs": 11.631,
+          "medianMs": 0.011938999999983935,
+          "p95Ms": 0.017375999999785563,
+          "samples": 1000
+        },
+        "replacementLocalAccounting": {
+          "completed": 1000,
+          "failures": 0,
+          "durationMs": 13.413,
+          "medianMs": 0.01269500000125845,
+          "p95Ms": 0.021916000001510838,
+          "samples": 1000
+        },
+        "replacementCentralActivation": {
+          "completed": 1000,
+          "failures": 0,
+          "durationMs": 711.993,
+          "medianMs": 0.743028000000777,
+          "p95Ms": 1.063810999999987,
+          "samples": 1000
+        },
+        "allocationOptimization": {
+          "completed": 20,
+          "failures": 0,
+          "durationMs": 1344.6,
+          "medianMs": 67.02783199999976,
+          "p95Ms": 69.31376400000045,
+          "samples": 20
+        }
+      },
+      "optimizerWorkload": {
+        "scenarioCount": 1000,
+        "seed": 191001,
+        "candidateCount": 111,
+        "feasibleCandidateCount": 111,
+        "searchComplete": true,
+        "exact": true
+      }
+    }
+  ],
+  "counterfactual": {
+    "schemaVersion": 1,
+    "kind": "local Node discrete-event simulator benchmark; not browser or AWS throughput",
+    "generatedAt": "2026-12-19T10:12:18.764Z",
+    "node": "v22.23.2",
+    "platform": "linux",
+    "arch": "x64",
+    "quantile": "Nearest rank; p95 omitted below 20 successful samples.",
+    "workloads": [
+      {
+        "capacity": 20,
+        "passengerDemand": 20,
+        "replications": 20,
+        "strategies": 3,
+        "seedSchedule": [
+          7101,
+          7102,
+          7103,
+          7104,
+          7105,
+          7106,
+          7107,
+          7108,
+          7109,
+          7110,
+          7111,
+          7112,
+          7113,
+          7114,
+          7115,
+          7116,
+          7117,
+          7118,
+          7119,
+          7120
+        ],
+        "warmupRuns": 1,
+        "externalEvents": 420,
+        "internalEvents": 1209,
+        "processedEvents": 2529,
+        "completed": 60,
+        "incomplete": 0,
+        "failed": 0,
+        "conservationChecks": 3738,
+        "conservationViolations": 0,
+        "budgetStatus": "WITHIN_BUDGET",
+        "timings": {
+          "trace": {
+            "completed": 20,
+            "failures": 0,
+            "durationMs": 1.553,
+            "medianMs": 0.06668900000295253,
+            "p95Ms": 0.12412599999879603,
+            "samples": 20
+          },
+          "simulation": {
+            "completed": 20,
+            "failures": 0,
+            "durationMs": 59.84,
+            "medianMs": 2.9039489999995567,
+            "p95Ms": 3.5932639999991807,
+            "samples": 20
+          },
+          "aggregation": {
+            "completed": 20,
+            "failures": 0,
+            "durationMs": 0.155,
+            "medianMs": 0.004168999999819789,
+            "p95Ms": 0.019498000001476612,
+            "samples": 20
+          },
+          "replay": {
+            "completed": 20,
+            "failures": 0,
+            "durationMs": 0.21,
+            "medianMs": 0.009881999998469837,
+            "p95Ms": 0.01506100000187871,
+            "samples": 20
+          },
+          "endToEnd": {
+            "completed": 20,
+            "failures": 0,
+            "durationMs": 61.853,
+            "medianMs": 2.9997719999992114,
+            "p95Ms": 3.755484000001161,
+            "samples": 20
+          }
+        }
+      },
+      {
+        "capacity": 100,
+        "passengerDemand": 100,
+        "replications": 20,
+        "strategies": 3,
+        "seedSchedule": [
+          7201,
+          7202,
+          7203,
+          7204,
+          7205,
+          7206,
+          7207,
+          7208,
+          7209,
+          7210,
+          7211,
+          7212,
+          7213,
+          7214,
+          7215,
+          7216,
+          7217,
+          7218,
+          7219,
+          7220
+        ],
+        "warmupRuns": 1,
+        "externalEvents": 2020,
+        "internalEvents": 5774,
+        "processedEvents": 11922,
+        "completed": 60,
+        "incomplete": 0,
+        "failed": 0,
+        "conservationChecks": 17696,
+        "conservationViolations": 0,
+        "budgetStatus": "WITHIN_BUDGET",
+        "timings": {
+          "trace": {
+            "completed": 20,
+            "failures": 0,
+            "durationMs": 5.366,
+            "medianMs": 0.24069199999939883,
+            "p95Ms": 0.40139999999883,
+            "samples": 20
+          },
+          "simulation": {
+            "completed": 20,
+            "failures": 0,
+            "durationMs": 377.065,
+            "medianMs": 18.218207000001712,
+            "p95Ms": 26.480796999996528,
+            "samples": 20
+          },
+          "aggregation": {
+            "completed": 20,
+            "failures": 0,
+            "durationMs": 0.129,
+            "medianMs": 0.005395000000135042,
+            "p95Ms": 0.012012999999569729,
+            "samples": 20
+          },
+          "replay": {
+            "completed": 20,
+            "failures": 0,
+            "durationMs": 0.952,
+            "medianMs": 0.04263600000194856,
+            "p95Ms": 0.0732559999996738,
+            "samples": 20
+          },
+          "endToEnd": {
+            "completed": 20,
+            "failures": 0,
+            "durationMs": 383.621,
+            "medianMs": 18.659597000001668,
+            "p95Ms": 26.868501000000833,
+            "samples": 20
+          }
+        }
+      },
+      {
+        "capacity": 200,
+        "passengerDemand": 200,
+        "replications": 8,
+        "strategies": 3,
+        "seedSchedule": [
+          7301,
+          7302,
+          7303,
+          7304,
+          7305,
+          7306,
+          7307,
+          7308
+        ],
+        "warmupRuns": 1,
+        "externalEvents": 1608,
+        "internalEvents": 2938,
+        "processedEvents": 7769,
+        "completed": 24,
+        "incomplete": 0,
+        "failed": 0,
+        "conservationChecks": 10707,
+        "conservationViolations": 0,
+        "budgetStatus": "WITHIN_BUDGET",
+        "timings": {
+          "trace": {
+            "completed": 8,
+            "failures": 0,
+            "durationMs": 2.831,
+            "medianMs": 0.34465199999976903,
+            "p95Ms": null,
+            "samples": 8
+          },
+          "simulation": {
+            "completed": 8,
+            "failures": 0,
+            "durationMs": 211.684,
+            "medianMs": 25.67927100000088,
+            "p95Ms": null,
+            "samples": 8
+          },
+          "aggregation": {
+            "completed": 8,
+            "failures": 0,
+            "durationMs": 0.046,
+            "medianMs": 0.005202000000281259,
+            "p95Ms": null,
+            "samples": 8
+          },
+          "replay": {
+            "completed": 8,
+            "failures": 0,
+            "durationMs": 0.108,
+            "medianMs": 0.012843000000430038,
+            "p95Ms": null,
+            "samples": 8
+          },
+          "endToEnd": {
+            "completed": 8,
+            "failures": 0,
+            "durationMs": 214.723,
+            "medianMs": 26.055372000002535,
+            "p95Ms": null,
+            "samples": 8
+          }
+        }
+      },
+      {
+        "capacity": 200,
+        "passengerDemand": 400,
+        "replications": 5,
+        "strategies": 3,
+        "seedSchedule": [
+          7401,
+          7402,
+          7403,
+          7404,
+          7405
+        ],
+        "warmupRuns": 1,
+        "externalEvents": 2005,
+        "internalEvents": 2504,
+        "processedEvents": 8197,
+        "completed": 15,
+        "incomplete": 0,
+        "failed": 0,
+        "conservationChecks": 10701,
+        "conservationViolations": 0,
+        "budgetStatus": "WITHIN_BUDGET",
+        "timings": {
+          "trace": {
+            "completed": 5,
+            "failures": 0,
+            "durationMs": 3.496,
+            "medianMs": 0.6799159999973199,
+            "p95Ms": null,
+            "samples": 5
+          },
+          "simulation": {
+            "completed": 5,
+            "failures": 0,
+            "durationMs": 326.871,
+            "medianMs": 64.80897900000127,
+            "p95Ms": null,
+            "samples": 5
+          },
+          "aggregation": {
+            "completed": 5,
+            "failures": 0,
+            "durationMs": 0.039,
+            "medianMs": 0.007594000002427492,
+            "p95Ms": null,
+            "samples": 5
+          },
+          "replay": {
+            "completed": 5,
+            "failures": 0,
+            "durationMs": 0.373,
+            "medianMs": 0.07049800000095274,
+            "p95Ms": null,
+            "samples": 5
+          },
+          "endToEnd": {
+            "completed": 5,
+            "failures": 0,
+            "durationMs": 330.809,
+            "medianMs": 65.6475980000032,
+            "p95Ms": null,
+            "samples": 5
+          }
+        }
+      }
+    ]
+  }
+}

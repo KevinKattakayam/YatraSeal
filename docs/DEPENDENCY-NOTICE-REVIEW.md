@@ -1,0 +1,19 @@
+# Dependency notice review
+
+Reviewed 20 December 2026 against the exact npm archives for the seven distinct versions below. All eleven installed paths identified in [the inventory](DEPENDENCY-INVENTORY.tsv) matched their lockfile SHA-512 integrity values. Each archive lacks a standalone file named LICENSE, NOTICE or COPYING. Absence of such a file does not establish that a notice is unnecessary. The reviewed archives and `node_modules` are not included in this repository.
+
+| Dependency and path count | Declared license | Evidence and remaining question |
+| --- | --- | --- |
+| `@aws-sdk/credential-provider-http@3.973.1` (1) | Apache-2.0 | [npm package](https://www.npmjs.com/package/@aws-sdk/credential-provider-http/v/3.973.1); [upstream](https://github.com/aws/aws-sdk-js-v3). Exact upstream revision and applicable NOTICE remain to be established before distributing a build. |
+| `@aws-sdk/credential-provider-login@3.973.1` (1) | Apache-2.0 | [npm package](https://www.npmjs.com/package/@aws-sdk/credential-provider-login/v/3.973.1); same upstream and open question. |
+| `@aws-sdk/nested-clients@3.998.10` (5) | Apache-2.0 | [npm package](https://www.npmjs.com/package/@aws-sdk/nested-clients/v/3.998.10); same upstream and open question. |
+| `@npmcli/agent@3.0.0` (1) | ISC | [npm package](https://www.npmjs.com/package/@npmcli/agent/v/3.0.0); [upstream revision](https://github.com/npm/agent/tree/94f346d882458ac9481d015c55057d15f5899bf1). The archive and that source tree had no standalone notice; confirm complete attribution for image distribution. |
+| `eastasianwidth@0.2.0` (1) | MIT | [npm package](https://www.npmjs.com/package/eastasianwidth/v/0.2.0); [upstream revision](https://github.com/komagata/eastasianwidth/tree/b89f04d44dc786885615e94cd6e2ba1ef7866fa4). The archive and that source tree had no standalone notice; confirm copyright attribution for image distribution. |
+| `err-code@2.0.3` (1) | MIT | [npm package](https://www.npmjs.com/package/err-code/v/2.0.3); [upstream revision](https://github.com/IndigoUnited/js-err-code/tree/92511d41a6a926c94c9d11493404867b1e92a77a). Its README links to MIT, but the archive and source tree had no standalone notice; confirm copyright attribution for image distribution. |
+| `imurmurhash@0.1.4` (1) | MIT | [npm package](https://www.npmjs.com/package/imurmurhash/v/0.1.4); its exact archive README contains the full MIT notice, copied [here](third-party/imurmurhash-0.1.4-LICENSE.txt). [Upstream](https://github.com/jensyt/imurmurhash-js). |
+
+The three AWS SDK packages are application dependencies, downloaded by installation or packaging. The four remaining packages are SAM runtime dependencies, downloaded when building the local image. Neither downloaded tree nor the built image is staged in the public repository; the respective lockfiles and build instructions are. A separately distributed image or package requires its own complete notice review. Repository declarations and current upstream files alone do not prove the contents of the exact released source or settle legal obligations.
+
+The lockfile `sam-local/runtime/package-lock.json` contains the public address `i@izs.me` in the upstream `glob@10.5.0` deprecation text. It is not a credential. Removing or changing metadata should be a deliberate owner decision and validated against reproducibility and lockfile behavior; do not alter the integrity fields.
+
+The exact archive package metadata names the AWS SDK for JavaScript Team, GitHub Inc. (`@npmcli/agent`), Masaki Komagata (`eastasianwidth`) and IndigoUnited (`err-code`) as authors. These declarations identify authors; they do not by themselves establish full copyright notices, license text or applicable AWS release NOTICE. Those six version-specific attribution questions remain open before distributing the corresponding built artifacts.

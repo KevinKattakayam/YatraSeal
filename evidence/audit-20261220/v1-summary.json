@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "ordinaryAdmissionCount": 0,
+  "ordinaryClaimCount": 0,
+  "recoveryAdmissionCount": 1,
+  "pageErrors": [],
+  "consoleErrors": [],
+  "networkFailures": [],
+  "assurance": {
+    "locallyRecordedAdmissions": 1,
+    "centrallyReconciledAdmissions": 1,
+    "pendingEvidence": 0
+  }
+}

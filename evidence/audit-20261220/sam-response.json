@@ -1,0 +1,1 @@
+{"fixture": "LOCAL_SYNTHETIC", "storage": "LOCAL_JSON", "first": "SYNCED_OK", "second": "DUPLICATE_AFTER_SYNC", "retry": true, "eventCount": 2, "claimCount": 1, "conflictCount": 1, "firstGate": "A", "networkBlocked": true, "awsCloud": false}

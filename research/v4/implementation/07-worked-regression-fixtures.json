@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "status": "SPECIFICATION_FIXTURES_NOT_EXECUTED",
+  "base": {
+    "departureId": "DEMO-RECOVERY-001",
+    "capacity": 20,
+    "gateAllocations": {"A": 10, "B": 7},
+    "centralRecoveryPool": 3,
+    "policy": "Unknown, missing, or contradictory evidence never increases safely spendable central capacity."
+  },
+  "fixtures": [
+    {"id":"A-disconnected-gate","input":{"gate":"A","assigned":10,"confirmedAdmissions":3,"connectivity":"PARTITIONED","closure":null,"checkpoint":null,"surrendered":0},"expected":{"worlds":"admissions 3..10","admissionLower":3,"admissionUpper":10,"gateOwnedOrConsumed":10,"safeRecoveryFromGate":0,"centralPoolAvailable":3,"decision":"defer gate-derived capacity action"},"justification":"The gate may have 0..7 unreported admissions; no gate unit is centrally owned."},
+    {"id":"B-checkpoint-without-closure","input":{"gate":"A","assigned":10,"confirmedAdmissions":2,"checkpoint":{"signature":"valid","closed":false,"pending":0},"closure":null,"surrendered":0},"expected":{"admissionLower":2,"admissionUpper":10,"uncertainAdmissions":8,"safeRecoveryFromGate":0},"justification":"Checkpoint is a snapshot, not a final stop or ownership release."},
+    {"id":"C-closure-without-surrender","input":{"gate":"A","assigned":10,"confirmedAdmissions":4,"closure":{"signature":"valid","accepted":true},"checkpoint":{"signature":"valid","closed":true,"pending":0,"matchesHistory":true},"surrendered":0},"expected":{"admissionLower":4,"admissionUpper":4,"gateUnusedClosed":6,"centralRecoveryIncrease":0,"safeRecoveryIncrease":0},"justification":"No additional physical admission is evidenced under trust assumptions, but unused ownership remains at the gate."},
+    {"id":"D-valid-surrender","input":{"baseCentralFree":0,"closedGateUnused":6,"acceptedSurrender":2,"transferState":"source-surrendered-and-central-grant-committed"},"expected":{"gateRetainedUnused":4,"centralFreeIncrease":2,"inTransfer":0,"partitionTotal":20,"safeCapacity":2},"justification":"Only the 2 units in a valid committed ownership transition are available centrally."},
+    {"id":"E-contradiction","input":{"signedHistoryAdmissions":3,"checkpoint":{"signature":"valid","physical":4,"eventIdsMatch":false}},"expected":{"consistentWorlds":0,"status":"INCONSISTENT","safeActions":[],"safeCapacity":null},"justification":"Contradictory evidence fails closed; empty-set universal truth is prohibited."},
+    {"id":"F-stale-certificate","input":{"certificate":{"poolRevision":"r7","seats":2},"current":{"poolRevision":"r8","available":1,"newCommitment":1}},"expected":{"status":"STALE_CERTIFICATE","commitAllowed":false,"required":"replan and reverify"},"justification":"The certificate binds a superseded revision and overstates current availability."},
+    {"id":"G-group-evidence-obligations","input":{"groupPolicy":"KEEP_TOGETHER","members":["PAX-SYN-1","PAX-SYN-2","PAX-SYN-3"],"perMemberOriginalInactiveEvidence":[true,true,false],"capacity":3},"expected":{"authorization":"none","obligations":["resolve member 3 entitlement","verify common recovery departure capacity revision","verify shared group constraints"],"partialCommit":false},"justification":"KEEP_TOGETHER requires all members and all 3 seats in a single later transaction."},
+    {"id":"H-voi-vs-widest-uncertainty","input":{"actions":[{"id":"fetch-closed-gate-checkpoint","uncertainUnitsTouched":8,"cost":1,"expectedDecisionBenefit":0,"reason":"closure still does not surrender ownership"},{"id":"resolve-urgent-two-entitlements","uncertainUnitsTouched":2,"cost":5,"successProbability":0.9,"lossAvoidedOnSuccess":200,"delayLoss":15}],"deadlineMinutes":20},"expected":{"ranking":["resolve-urgent-two-entitlements","fetch-closed-gate-checkpoint"],"netValueFirst":160},"justification":"One-step net value is 0.9*200 - 15 - 5 = 160; width-only ranking picks the zero-capacity-action first."},
+    {"id":"I-evidence-reveals-no-capacity","input":{"gateAssigned":10,"signedClosure":true,"finalCheckpointAdmissions":10,"surrendered":0},"expected":{"additionalPossibleAdmissions":0,"gateUnused":0,"centralCapacityIncrease":0,"recoveryDecision":"no capacity"},"justification":"Evidence resolves uncertainty adversely; it does not imply a seat exists."},
+    {"id":"J-complementary-evidence-actions","input":{"actions":["verify signed closure","verify complete checkpoint","verify accepted surrender"],"requirements":"AND","safeUnitsBefore":0,"valueIfAllSucceed":100,"costs":[1,1,1]},"expected":{"eachSingleActionMarginalValue":0,"combinedGrossValue":100,"combinedNetValue":97,"greedyGuarantee":"none"},"justification":"The actions are complementary; a submodular greedy guarantee is not assumed."}
+  ]
+}

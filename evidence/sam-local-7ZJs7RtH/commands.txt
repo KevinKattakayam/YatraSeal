@@ -1,0 +1,7 @@
+Runtime preparation: npm install --no-audit --no-fund --no-save aws-lambda-ric@4.0.2 (isolated /tmp; npm registry only)
+Runtime image: docker build --network none --pull=false -t yatraseal-sam-local-ric:demo <temporary-build-directory>
+Execution: bash sam-local/run-workstation.sh
+Script executes SAM CLI 1.175.0: sam build --template-file template.yaml --no-cached
+Script executes: sam local invoke SyntheticConflict --template .aws-sam/build/template.yaml --event event.json --invoke-image SyntheticConflict=yatraseal-sam-local-ric:demo --skip-pull-image --force-image-build
+Independent check: node sam-local/assert-result.mjs <captured-response.json>
+Regression: node --experimental-test-isolation=none --test sam-local/adapter.test.mjs test/application.test.js test/sync.test.js (13 passed, 0 failed, 0 skipped)

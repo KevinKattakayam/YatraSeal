@@ -1,0 +1,27 @@
+{
+  "status": "PASS_WITH_NOT_RUN_CASES",
+  "checks": [
+    "enrolled",
+    "desktopBefore",
+    "mobileBefore",
+    "changedDeclaredCost",
+    "disruptionBefore",
+    "wrongKeyRejected",
+    "missing",
+    "favorable",
+    "consumed",
+    "disruptionAfter",
+    "changedGroup",
+    "offline",
+    "expectedOfflineNetworkFailures",
+    "expectedOfflineConsoleErrors",
+    "refresh",
+    "navigation",
+    "recoveryPool",
+    "browser"
+  ],
+  "notRun": [
+    "stale checkpoint browser fixture",
+    "accepted contradictory history browser fixture"
+  ]
+}

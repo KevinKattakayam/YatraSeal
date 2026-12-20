@@ -1,0 +1,2586 @@
+{
+  "schemaVersion": 1,
+  "kind": "SYNTHETIC_CAPACITY_OPTIMIZATION_EXPERIMENT",
+  "generatedAt": "2026-12-19T10:12:00.307Z",
+  "runtime": {
+    "node": "v22.23.2",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "method": {
+    "model": "Two-gate integer allocation with centrally retained reserve; exact enumeration of every feasible candidate within configured bounds.",
+    "objective": "E[L] + lambda * empirical CVaR_alpha(L), with scenario probabilities normalized and fractional boundary probability mass.",
+    "trainingEvaluation": "Independent deterministic seeds; strategy selection uses training scenarios and comparison uses held-out evaluation scenarios.",
+    "scenarioModel": "Bounded synthetic Gaussian demand (rounded and floored at zero), per-gate device failure with uniform failure timing, connectivity, common-cause network outage, configured processing deadline, and reserve grant reachability. Network outage does not stop offline boarding; it prevents central reserve grants.",
+    "lossTerms": "Weighted unserved passenger demand + stranded assigned capacity + unused reserve + normalized early-arrival waiting proxy + service-share deviation + count of gate-device failures requiring recovery.",
+    "domainBoundary": "Scenario evaluator is a decision-support abstraction; it does not invoke browser IndexedDB, cryptographic authorization, DynamoDB, or Step Functions."
+  },
+  "capacityConservation": {
+    "violations": 0,
+    "meaning": "For each scenario case, every feasible candidate in the risk-aware exact search is checked for allocated Gate A + allocated Gate B + reserve = configured capacity. This is configuration arithmetic, not live ownership proof."
+  },
+  "experiments": [
+    {
+      "name": "balanced demand",
+      "trainingSeed": 91021,
+      "evaluationSeed": 27109,
+      "optimizationScenarios": 400,
+      "evaluationScenarios": 800,
+      "search": {
+        "candidateCount": 126,
+        "feasibleCandidateCount": 126,
+        "complete": true,
+        "durationMs": 78.573
+      },
+      "selected": {
+        "expectedLoss": {
+          "allocation": [
+            9,
+            10
+          ],
+          "reserve": 1
+        },
+        "riskAware": {
+          "allocation": [
+            10,
+            10
+          ],
+          "reserve": 0,
+          "expectedLoss": 24.79734375306487,
+          "cvar": 74.1707232018472,
+          "objective": 61.88270535398847,
+          "metrics": {
+            "unserved": 2.1985302655891026,
+            "stranded": 2.424780265589108,
+            "reserveUnused": 0,
+            "delay": 0.05034502571958863,
+            "fairness": 0.048285390072799896,
+            "recovery": 0.09500000000000142,
+            "reserveUtilized": 0,
+            "served": 17.57521973441123,
+            "totalDemand": 19.77375000000033
+          },
+          "worstCaseLoss": 113.6923144008339
+        }
+      },
+      "strategies": [
+        {
+          "name": "existing_fixed",
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 31.521565095162533,
+          "cvar": 78.29771605629291,
+          "objective": 70.67042312330899,
+          "metrics": {
+            "unserved": 2.807280265589113,
+            "stranded": 3.033530265589115,
+            "reserveUnused": 0,
+            "delay": 0.04817497363625501,
+            "fairness": 0.06444111320489104,
+            "recovery": 0.09500000000000142,
+            "reserveUtilized": 0,
+            "served": 16.966469734411188,
+            "totalDemand": 19.77375000000033
+          },
+          "worstCaseLoss": 135.75040963892914
+        },
+        {
+          "name": "equal",
+          "allocation": [
+            10,
+            10
+          ],
+          "reserve": 0,
+          "expectedLoss": 24.79734375306487,
+          "cvar": 74.1707232018472,
+          "objective": 61.88270535398847,
+          "metrics": {
+            "unserved": 2.1985302655891026,
+            "stranded": 2.424780265589108,
+            "reserveUnused": 0,
+            "delay": 0.05034502571958863,
+            "fairness": 0.048285390072799896,
+            "recovery": 0.09500000000000142,
+            "reserveUtilized": 0,
+            "served": 17.57521973441123,
+            "totalDemand": 19.77375000000033
+          },
+          "worstCaseLoss": 113.6923144008339
+        },
+        {
+          "name": "demand_proportional",
+          "allocation": [
+            10,
+            10
+          ],
+          "reserve": 0,
+          "expectedLoss": 24.79734375306487,
+          "cvar": 74.1707232018472,
+          "objective": 61.88270535398847,
+          "metrics": {
+            "unserved": 2.1985302655891026,
+            "stranded": 2.424780265589108,
+            "reserveUnused": 0,
+            "delay": 0.05034502571958863,
+            "fairness": 0.048285390072799896,
+            "recovery": 0.09500000000000142,
+            "reserveUtilized": 0,
+            "served": 17.57521973441123,
+            "totalDemand": 19.77375000000033
+          },
+          "worstCaseLoss": 113.6923144008339
+        },
+        {
+          "name": "reliability_weighted",
+          "allocation": [
+            10,
+            10
+          ],
+          "reserve": 0,
+          "expectedLoss": 24.79734375306487,
+          "cvar": 74.1707232018472,
+          "objective": 61.88270535398847,
+          "metrics": {
+            "unserved": 2.1985302655891026,
+            "stranded": 2.424780265589108,
+            "reserveUnused": 0,
+            "delay": 0.05034502571958863,
+            "fairness": 0.048285390072799896,
+            "recovery": 0.09500000000000142,
+            "reserveUtilized": 0,
+            "served": 17.57521973441123,
+            "totalDemand": 19.77375000000033
+          },
+          "worstCaseLoss": 113.6923144008339
+        },
+        {
+          "name": "reserve_aware_heuristic",
+          "allocation": [
+            10,
+            9
+          ],
+          "reserve": 1,
+          "expectedLoss": 24.8125265008874,
+          "cvar": 75.82244922192716,
+          "objective": 62.72375111185098,
+          "metrics": {
+            "unserved": 2.221030265589101,
+            "stranded": 1.9885302655890973,
+            "reserveUnused": 0.4587500000000095,
+            "delay": 0.0484658590529215,
+            "fairness": 0.048693430650725573,
+            "recovery": 0.09500000000000142,
+            "reserveUtilized": 0.5412500000000096,
+            "served": 17.5527197344112,
+            "totalDemand": 19.77375000000033
+          },
+          "worstCaseLoss": 113.68564773416723
+        },
+        {
+          "name": "expected_loss_optimum",
+          "allocation": [
+            9,
+            10
+          ],
+          "reserve": 1,
+          "expectedLoss": 24.440162474229826,
+          "cvar": 76.90120507664989,
+          "objective": 62.890765012554766,
+          "metrics": {
+            "unserved": 2.1872802655891017,
+            "stranded": 1.9560302655890958,
+            "reserveUnused": 0.45750000000000945,
+            "delay": 0.04868486946958819,
+            "fairness": 0.047604906905235875,
+            "recovery": 0.09500000000000142,
+            "reserveUtilized": 0.5425000000000095,
+            "served": 17.5864697344112,
+            "totalDemand": 19.77375000000033
+          },
+          "worstCaseLoss": 111.66295165577412
+        },
+        {
+          "name": "risk_aware_optimum",
+          "allocation": [
+            10,
+            10
+          ],
+          "reserve": 0,
+          "expectedLoss": 24.79734375306487,
+          "cvar": 74.1707232018472,
+          "objective": 61.88270535398847,
+          "metrics": {
+            "unserved": 2.1985302655891026,
+            "stranded": 2.424780265589108,
+            "reserveUnused": 0,
+            "delay": 0.05034502571958863,
+            "fairness": 0.048285390072799896,
+            "recovery": 0.09500000000000142,
+            "reserveUtilized": 0,
+            "served": 17.57521973441123,
+            "totalDemand": 19.77375000000033
+          },
+          "worstCaseLoss": 113.6923144008339
+        }
+      ],
+      "riskAwareUnderperformed": [],
+      "capacityConservationChecks": 126,
+      "capacityConservationViolations": 0
+    },
+    {
+      "name": "strongly asymmetric demand",
+      "trainingSeed": 91038,
+      "evaluationSeed": 27132,
+      "optimizationScenarios": 400,
+      "evaluationScenarios": 800,
+      "search": {
+        "candidateCount": 126,
+        "feasibleCandidateCount": 126,
+        "complete": true,
+        "durationMs": 62.599
+      },
+      "selected": {
+        "expectedLoss": {
+          "allocation": [
+            14,
+            5
+          ],
+          "reserve": 1
+        },
+        "riskAware": {
+          "allocation": [
+            15,
+            5
+          ],
+          "reserve": 0,
+          "expectedLoss": 24.676825761645354,
+          "cvar": 75.99278186431421,
+          "objective": 62.67321669380246,
+          "metrics": {
+            "unserved": 2.202074486724771,
+            "stranded": 2.269574486724775,
+            "reserveUnused": 0,
+            "delay": 0.04989985733890303,
+            "fairness": 0.04835334649753468,
+            "recovery": 0.09500000000000142,
+            "reserveUtilized": 0,
+            "served": 17.730425513275552,
+            "totalDemand": 19.932500000000342
+          },
+          "worstCaseLoss": 185.33580326866203
+        }
+      },
+      "strategies": [
+        {
+          "name": "existing_fixed",
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 36.88777668790411,
+          "cvar": 89.93077628829532,
+          "objective": 81.85316483205176,
+          "metrics": {
+            "unserved": 3.3077506651785127,
+            "stranded": 3.375250665178515,
+            "reserveUnused": 0,
+            "delay": 0.04662430396289086,
+            "fairness": 0.07588538150733361,
+            "recovery": 0.09500000000000142,
+            "reserveUtilized": 0,
+            "served": 16.624749334821782,
+            "totalDemand": 19.932500000000342
+          },
+          "worstCaseLoss": 152.23080326866202
+        },
+        {
+          "name": "equal",
+          "allocation": [
+            10,
+            10
+          ],
+          "reserve": 0,
+          "expectedLoss": 55.47683472930275,
+          "cvar": 108.97559100579043,
+          "objective": 109.96463023219798,
+          "metrics": {
+            "unserved": 4.990769112278738,
+            "stranded": 5.0582691122787375,
+            "reserveUnused": 0,
+            "delay": 0.041390131732368905,
+            "fairness": 0.11904711538596409,
+            "recovery": 0.09500000000000142,
+            "reserveUtilized": 0,
+            "served": 14.94173088772153,
+            "totalDemand": 19.932500000000342
+          },
+          "worstCaseLoss": 130.60170454545454
+        },
+        {
+          "name": "demand_proportional",
+          "allocation": [
+            15,
+            5
+          ],
+          "reserve": 0,
+          "expectedLoss": 24.676825761645354,
+          "cvar": 75.99278186431421,
+          "objective": 62.67321669380246,
+          "metrics": {
+            "unserved": 2.202074486724771,
+            "stranded": 2.269574486724775,
+            "reserveUnused": 0,
+            "delay": 0.04989985733890303,
+            "fairness": 0.04835334649753468,
+            "recovery": 0.09500000000000142,
+            "reserveUtilized": 0,
+            "served": 17.730425513275552,
+            "totalDemand": 19.932500000000342
+          },
+          "worstCaseLoss": 185.33580326866203
+        },
+        {
+          "name": "reliability_weighted",
+          "allocation": [
+            15,
+            5
+          ],
+          "reserve": 0,
+          "expectedLoss": 24.676825761645354,
+          "cvar": 75.99278186431421,
+          "objective": 62.67321669380246,
+          "metrics": {
+            "unserved": 2.202074486724771,
+            "stranded": 2.269574486724775,
+            "reserveUnused": 0,
+            "delay": 0.04989985733890303,
+            "fairness": 0.04835334649753468,
+            "recovery": 0.09500000000000142,
+            "reserveUtilized": 0,
+            "served": 17.730425513275552,
+            "totalDemand": 19.932500000000342
+          },
+          "worstCaseLoss": 185.33580326866203
+        },
+        {
+          "name": "reserve_aware_heuristic",
+          "allocation": [
+            14,
+            5
+          ],
+          "reserve": 1,
+          "expectedLoss": 24.579554367274884,
+          "cvar": 77.32689271467953,
+          "objective": 63.243000724614646,
+          "metrics": {
+            "unserved": 2.215237137125546,
+            "stranded": 1.8052371371255371,
+            "reserveUnused": 0.4775000000000099,
+            "delay": 0.04822591155639998,
+            "fairness": 0.048372017890497505,
+            "recovery": 0.09500000000000142,
+            "reserveUtilized": 0.52250000000001,
+            "served": 17.71726286287477,
+            "totalDemand": 19.932500000000342
+          },
+          "worstCaseLoss": 184.83580326866203
+        },
+        {
+          "name": "expected_loss_optimum",
+          "allocation": [
+            14,
+            5
+          ],
+          "reserve": 1,
+          "expectedLoss": 24.579554367274884,
+          "cvar": 77.32689271467953,
+          "objective": 63.243000724614646,
+          "metrics": {
+            "unserved": 2.215237137125546,
+            "stranded": 1.8052371371255371,
+            "reserveUnused": 0.4775000000000099,
+            "delay": 0.04822591155639998,
+            "fairness": 0.048372017890497505,
+            "recovery": 0.09500000000000142,
+            "reserveUtilized": 0.52250000000001,
+            "served": 17.71726286287477,
+            "totalDemand": 19.932500000000342
+          },
+          "worstCaseLoss": 184.83580326866203
+        },
+        {
+          "name": "risk_aware_optimum",
+          "allocation": [
+            15,
+            5
+          ],
+          "reserve": 0,
+          "expectedLoss": 24.676825761645354,
+          "cvar": 75.99278186431421,
+          "objective": 62.67321669380246,
+          "metrics": {
+            "unserved": 2.202074486724771,
+            "stranded": 2.269574486724775,
+            "reserveUnused": 0,
+            "delay": 0.04989985733890303,
+            "fairness": 0.04835334649753468,
+            "recovery": 0.09500000000000142,
+            "reserveUtilized": 0,
+            "served": 17.730425513275552,
+            "totalDemand": 19.932500000000342
+          },
+          "worstCaseLoss": 185.33580326866203
+        }
+      ],
+      "riskAwareUnderperformed": [],
+      "capacityConservationChecks": 126,
+      "capacityConservationViolations": 0
+    },
+    {
+      "name": "stable connectivity",
+      "trainingSeed": 91055,
+      "evaluationSeed": 27155,
+      "optimizationScenarios": 400,
+      "evaluationScenarios": 800,
+      "search": {
+        "candidateCount": 126,
+        "feasibleCandidateCount": 126,
+        "complete": true,
+        "durationMs": 49.11
+      },
+      "selected": {
+        "expectedLoss": {
+          "allocation": [
+            9,
+            5
+          ],
+          "reserve": 6
+        },
+        "riskAware": {
+          "allocation": [
+            9,
+            5
+          ],
+          "reserve": 6,
+          "expectedLoss": 13.571178740797501,
+          "cvar": 62.22241413438424,
+          "objective": 44.68238580798962,
+          "metrics": {
+            "unserved": 1.2125000000000172,
+            "stranded": 0.5550000000000094,
+            "reserveUnused": 1.5362500000000223,
+            "delay": 0.03657604166666746,
+            "fairness": 0.024950828731963224,
+            "recovery": 0,
+            "reserveUtilized": 4.463750000000106,
+            "served": 17.908750000000307,
+            "totalDemand": 19.1212500000003
+          },
+          "worstCaseLoss": 160.5211111111111
+        }
+      },
+      "strategies": [
+        {
+          "name": "existing_fixed",
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 20.99499074129203,
+          "cvar": 65.79761501459538,
+          "objective": 53.89379824858972,
+          "metrics": {
+            "unserved": 1.8125000000000229,
+            "stranded": 2.6912500000000414,
+            "reserveUnused": 0,
+            "delay": 0.049103906250000724,
+            "fairness": 0.04026646439586296,
+            "recovery": 0,
+            "reserveUtilized": 0,
+            "served": 17.308750000000277,
+            "totalDemand": 19.1212500000003
+          },
+          "worstCaseLoss": 160.55986111111113
+        },
+        {
+          "name": "equal",
+          "allocation": [
+            10,
+            10
+          ],
+          "reserve": 0,
+          "expectedLoss": 23.990649150594507,
+          "cvar": 72.36942889480736,
+          "objective": 60.175363597998185,
+          "metrics": {
+            "unserved": 2.083750000000028,
+            "stranded": 2.9625000000000465,
+            "reserveUnused": 0,
+            "delay": 0.04840494791666731,
+            "fairness": 0.04691962738042561,
+            "recovery": 0,
+            "reserveUtilized": 0,
+            "served": 17.037500000000257,
+            "totalDemand": 19.1212500000003
+          },
+          "worstCaseLoss": 160.56069444444447
+        },
+        {
+          "name": "demand_proportional",
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 20.99499074129203,
+          "cvar": 65.79761501459538,
+          "objective": 53.89379824858972,
+          "metrics": {
+            "unserved": 1.8125000000000229,
+            "stranded": 2.6912500000000414,
+            "reserveUnused": 0,
+            "delay": 0.049103906250000724,
+            "fairness": 0.04026646439586296,
+            "recovery": 0,
+            "reserveUtilized": 0,
+            "served": 17.308750000000277,
+            "totalDemand": 19.1212500000003
+          },
+          "worstCaseLoss": 160.55986111111113
+        },
+        {
+          "name": "reliability_weighted",
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 20.99499074129203,
+          "cvar": 65.79761501459538,
+          "objective": 53.89379824858972,
+          "metrics": {
+            "unserved": 1.8125000000000229,
+            "stranded": 2.6912500000000414,
+            "reserveUnused": 0,
+            "delay": 0.049103906250000724,
+            "fairness": 0.04026646439586296,
+            "recovery": 0,
+            "reserveUtilized": 0,
+            "served": 17.308750000000277,
+            "totalDemand": 19.1212500000003
+          },
+          "worstCaseLoss": 160.55986111111113
+        },
+        {
+          "name": "reserve_aware_heuristic",
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 20.99499074129203,
+          "cvar": 65.79761501459538,
+          "objective": 53.89379824858972,
+          "metrics": {
+            "unserved": 1.8125000000000229,
+            "stranded": 2.6912500000000414,
+            "reserveUnused": 0,
+            "delay": 0.049103906250000724,
+            "fairness": 0.04026646439586296,
+            "recovery": 0,
+            "reserveUtilized": 0,
+            "served": 17.308750000000277,
+            "totalDemand": 19.1212500000003
+          },
+          "worstCaseLoss": 160.55986111111113
+        },
+        {
+          "name": "expected_loss_optimum",
+          "allocation": [
+            9,
+            5
+          ],
+          "reserve": 6,
+          "expectedLoss": 13.571178740797501,
+          "cvar": 62.22241413438424,
+          "objective": 44.68238580798962,
+          "metrics": {
+            "unserved": 1.2125000000000172,
+            "stranded": 0.5550000000000094,
+            "reserveUnused": 1.5362500000000223,
+            "delay": 0.03657604166666746,
+            "fairness": 0.024950828731963224,
+            "recovery": 0,
+            "reserveUtilized": 4.463750000000106,
+            "served": 17.908750000000307,
+            "totalDemand": 19.1212500000003
+          },
+          "worstCaseLoss": 160.5211111111111
+        },
+        {
+          "name": "risk_aware_optimum",
+          "allocation": [
+            9,
+            5
+          ],
+          "reserve": 6,
+          "expectedLoss": 13.571178740797501,
+          "cvar": 62.22241413438424,
+          "objective": 44.68238580798962,
+          "metrics": {
+            "unserved": 1.2125000000000172,
+            "stranded": 0.5550000000000094,
+            "reserveUnused": 1.5362500000000223,
+            "delay": 0.03657604166666746,
+            "fairness": 0.024950828731963224,
+            "recovery": 0,
+            "reserveUtilized": 4.463750000000106,
+            "served": 17.908750000000307,
+            "totalDemand": 19.1212500000003
+          },
+          "worstCaseLoss": 160.5211111111111
+        }
+      ],
+      "riskAwareUnderperformed": [],
+      "capacityConservationChecks": 126,
+      "capacityConservationViolations": 0
+    },
+    {
+      "name": "frequent network disruption",
+      "trainingSeed": 91072,
+      "evaluationSeed": 27178,
+      "optimizationScenarios": 400,
+      "evaluationScenarios": 800,
+      "search": {
+        "candidateCount": 126,
+        "feasibleCandidateCount": 126,
+        "complete": true,
+        "durationMs": 57.088
+      },
+      "selected": {
+        "expectedLoss": {
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0
+        },
+        "riskAware": {
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 19.86607172597526,
+          "cvar": 61.53488721846469,
+          "objective": 50.633515335207605,
+          "metrics": {
+            "unserved": 1.661605505910725,
+            "stranded": 2.916605505910748,
+            "reserveUnused": 0,
+            "delay": 0.04838547840617514,
+            "fairness": 0.0383201020724629,
+            "recovery": 0.08000000000000124,
+            "reserveUtilized": 0,
+            "served": 17.083394494089546,
+            "totalDemand": 18.745000000000328
+          },
+          "worstCaseLoss": 122.35871689257523
+        }
+      },
+      "strategies": [
+        {
+          "name": "existing_fixed",
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 19.86607172597526,
+          "cvar": 61.53488721846469,
+          "objective": 50.633515335207605,
+          "metrics": {
+            "unserved": 1.661605505910725,
+            "stranded": 2.916605505910748,
+            "reserveUnused": 0,
+            "delay": 0.04838547840617514,
+            "fairness": 0.0383201020724629,
+            "recovery": 0.08000000000000124,
+            "reserveUtilized": 0,
+            "served": 17.083394494089546,
+            "totalDemand": 18.745000000000328
+          },
+          "worstCaseLoss": 122.35871689257523
+        },
+        {
+          "name": "equal",
+          "allocation": [
+            10,
+            10
+          ],
+          "reserve": 0,
+          "expectedLoss": 23.392994889845536,
+          "cvar": 69.43897884897541,
+          "objective": 58.112484314333244,
+          "metrics": {
+            "unserved": 1.980953077980111,
+            "stranded": 3.2359530779801333,
+            "reserveUnused": 0,
+            "delay": 0.047528470195958544,
+            "fairness": 0.046227045836178024,
+            "recovery": 0.08000000000000124,
+            "reserveUtilized": 0,
+            "served": 16.764046922020167,
+            "totalDemand": 18.745000000000328
+          },
+          "worstCaseLoss": 127.54958333333333
+        },
+        {
+          "name": "demand_proportional",
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 19.86607172597526,
+          "cvar": 61.53488721846469,
+          "objective": 50.633515335207605,
+          "metrics": {
+            "unserved": 1.661605505910725,
+            "stranded": 2.916605505910748,
+            "reserveUnused": 0,
+            "delay": 0.04838547840617514,
+            "fairness": 0.0383201020724629,
+            "recovery": 0.08000000000000124,
+            "reserveUtilized": 0,
+            "served": 17.083394494089546,
+            "totalDemand": 18.745000000000328
+          },
+          "worstCaseLoss": 122.35871689257523
+        },
+        {
+          "name": "reliability_weighted",
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 19.86607172597526,
+          "cvar": 61.53488721846469,
+          "objective": 50.633515335207605,
+          "metrics": {
+            "unserved": 1.661605505910725,
+            "stranded": 2.916605505910748,
+            "reserveUnused": 0,
+            "delay": 0.04838547840617514,
+            "fairness": 0.0383201020724629,
+            "recovery": 0.08000000000000124,
+            "reserveUtilized": 0,
+            "served": 17.083394494089546,
+            "totalDemand": 18.745000000000328
+          },
+          "worstCaseLoss": 122.35871689257523
+        },
+        {
+          "name": "reserve_aware_heuristic",
+          "allocation": [
+            8,
+            6
+          ],
+          "reserve": 6,
+          "expectedLoss": 43.225992103957054,
+          "cvar": 108.17169746428067,
+          "objective": 97.31184083609739,
+          "metrics": {
+            "unserved": 3.984258853541458,
+            "stranded": 0.6705088535414073,
+            "reserveUnused": 4.568750000000118,
+            "delay": 0.03638568011075402,
+            "fairness": 0.09787417738969822,
+            "recovery": 0.08000000000000124,
+            "reserveUtilized": 1.431250000000023,
+            "served": 14.760741146458754,
+            "totalDemand": 18.745000000000328
+          },
+          "worstCaseLoss": 155.59432471264367
+        },
+        {
+          "name": "expected_loss_optimum",
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 19.86607172597526,
+          "cvar": 61.53488721846469,
+          "objective": 50.633515335207605,
+          "metrics": {
+            "unserved": 1.661605505910725,
+            "stranded": 2.916605505910748,
+            "reserveUnused": 0,
+            "delay": 0.04838547840617514,
+            "fairness": 0.0383201020724629,
+            "recovery": 0.08000000000000124,
+            "reserveUtilized": 0,
+            "served": 17.083394494089546,
+            "totalDemand": 18.745000000000328
+          },
+          "worstCaseLoss": 122.35871689257523
+        },
+        {
+          "name": "risk_aware_optimum",
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 19.86607172597526,
+          "cvar": 61.53488721846469,
+          "objective": 50.633515335207605,
+          "metrics": {
+            "unserved": 1.661605505910725,
+            "stranded": 2.916605505910748,
+            "reserveUnused": 0,
+            "delay": 0.04838547840617514,
+            "fairness": 0.0383201020724629,
+            "recovery": 0.08000000000000124,
+            "reserveUtilized": 0,
+            "served": 17.083394494089546,
+            "totalDemand": 18.745000000000328
+          },
+          "worstCaseLoss": 122.35871689257523
+        }
+      ],
+      "riskAwareUnderperformed": [],
+      "capacityConservationChecks": 126,
+      "capacityConservationViolations": 0
+    },
+    {
+      "name": "common-cause outage",
+      "trainingSeed": 91089,
+      "evaluationSeed": 27201,
+      "optimizationScenarios": 400,
+      "evaluationScenarios": 800,
+      "search": {
+        "candidateCount": 126,
+        "feasibleCandidateCount": 126,
+        "complete": true,
+        "durationMs": 48.914
+      },
+      "selected": {
+        "expectedLoss": {
+          "allocation": [
+            11,
+            9
+          ],
+          "reserve": 0
+        },
+        "riskAware": {
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 21.078403476175886,
+          "cvar": 66.65740724605845,
+          "objective": 54.40710709920511,
+          "metrics": {
+            "unserved": 1.7817672586493682,
+            "stranded": 2.885517258649383,
+            "reserveUnused": 0,
+            "delay": 0.048482191565805216,
+            "fairness": 0.04037462395060425,
+            "recovery": 0.09875000000000149,
+            "reserveUtilized": 0,
+            "served": 17.11448274135091,
+            "totalDemand": 18.896250000000318
+          },
+          "worstCaseLoss": 124.45475059738848
+        }
+      },
+      "strategies": [
+        {
+          "name": "existing_fixed",
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 21.078403476175886,
+          "cvar": 66.65740724605845,
+          "objective": 54.40710709920511,
+          "metrics": {
+            "unserved": 1.7817672586493682,
+            "stranded": 2.885517258649383,
+            "reserveUnused": 0,
+            "delay": 0.048482191565805216,
+            "fairness": 0.04037462395060425,
+            "recovery": 0.09875000000000149,
+            "reserveUtilized": 0,
+            "served": 17.11448274135091,
+            "totalDemand": 18.896250000000318
+          },
+          "worstCaseLoss": 124.45475059738848
+        },
+        {
+          "name": "equal",
+          "allocation": [
+            10,
+            10
+          ],
+          "reserve": 0,
+          "expectedLoss": 24.712785857774257,
+          "cvar": 74.50473303444929,
+          "objective": 61.9651523749989,
+          "metrics": {
+            "unserved": 2.110885666087882,
+            "stranded": 3.2146356660878985,
+            "reserveUnused": 0,
+            "delay": 0.047589113209226465,
+            "fairness": 0.04830765219456187,
+            "recovery": 0.09875000000000149,
+            "reserveUtilized": 0,
+            "served": 16.785364333912376,
+            "totalDemand": 18.896250000000318
+          },
+          "worstCaseLoss": 124.51815476190477
+        },
+        {
+          "name": "demand_proportional",
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 21.078403476175886,
+          "cvar": 66.65740724605845,
+          "objective": 54.40710709920511,
+          "metrics": {
+            "unserved": 1.7817672586493682,
+            "stranded": 2.885517258649383,
+            "reserveUnused": 0,
+            "delay": 0.048482191565805216,
+            "fairness": 0.04037462395060425,
+            "recovery": 0.09875000000000149,
+            "reserveUtilized": 0,
+            "served": 17.11448274135091,
+            "totalDemand": 18.896250000000318
+          },
+          "worstCaseLoss": 124.45475059738848
+        },
+        {
+          "name": "reliability_weighted",
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 21.078403476175886,
+          "cvar": 66.65740724605845,
+          "objective": 54.40710709920511,
+          "metrics": {
+            "unserved": 1.7817672586493682,
+            "stranded": 2.885517258649383,
+            "reserveUnused": 0,
+            "delay": 0.048482191565805216,
+            "fairness": 0.04037462395060425,
+            "recovery": 0.09875000000000149,
+            "reserveUtilized": 0,
+            "served": 17.11448274135091,
+            "totalDemand": 18.896250000000318
+          },
+          "worstCaseLoss": 124.45475059738848
+        },
+        {
+          "name": "reserve_aware_heuristic",
+          "allocation": [
+            8,
+            6
+          ],
+          "reserve": 6,
+          "expectedLoss": 40.46798134065132,
+          "cvar": 112.81513269468935,
+          "objective": 96.875547687996,
+          "metrics": {
+            "unserved": 3.7305933824735082,
+            "stranded": 0.5930933824734624,
+            "reserveUnused": 4.241250000000106,
+            "delay": 0.036630712487941,
+            "fairness": 0.08878385423337026,
+            "recovery": 0.09875000000000149,
+            "reserveUtilized": 1.7587500000000267,
+            "served": 15.165656617526697,
+            "totalDemand": 18.896250000000318
+          },
+          "worstCaseLoss": 163.61041666666665
+        },
+        {
+          "name": "expected_loss_optimum",
+          "allocation": [
+            11,
+            9
+          ],
+          "reserve": 0,
+          "expectedLoss": 21.49618423499433,
+          "cvar": 68.63514549422979,
+          "objective": 55.813756982109226,
+          "metrics": {
+            "unserved": 1.8196356660878779,
+            "stranded": 2.9233856660878974,
+            "reserveUnused": 0,
+            "delay": 0.04844432154256014,
+            "fairness": 0.04102663247124785,
+            "recovery": 0.09875000000000149,
+            "reserveUtilized": 0,
+            "served": 17.076614333912392,
+            "totalDemand": 18.896250000000318
+          },
+          "worstCaseLoss": 124.45475059738848
+        },
+        {
+          "name": "risk_aware_optimum",
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 21.078403476175886,
+          "cvar": 66.65740724605845,
+          "objective": 54.40710709920511,
+          "metrics": {
+            "unserved": 1.7817672586493682,
+            "stranded": 2.885517258649383,
+            "reserveUnused": 0,
+            "delay": 0.048482191565805216,
+            "fairness": 0.04037462395060425,
+            "recovery": 0.09875000000000149,
+            "reserveUtilized": 0,
+            "served": 17.11448274135091,
+            "totalDemand": 18.896250000000318
+          },
+          "worstCaseLoss": 124.45475059738848
+        }
+      ],
+      "riskAwareUnderperformed": [],
+      "capacityConservationChecks": 126,
+      "capacityConservationViolations": 0
+    },
+    {
+      "name": "single-gate device failure",
+      "trainingSeed": 91106,
+      "evaluationSeed": 27224,
+      "optimizationScenarios": 400,
+      "evaluationScenarios": 800,
+      "search": {
+        "candidateCount": 126,
+        "feasibleCandidateCount": 126,
+        "complete": true,
+        "durationMs": 51.514
+      },
+      "selected": {
+        "expectedLoss": {
+          "allocation": [
+            11,
+            8
+          ],
+          "reserve": 1
+        },
+        "riskAware": {
+          "allocation": [
+            11,
+            8
+          ],
+          "reserve": 1,
+          "expectedLoss": 24.895269412882346,
+          "cvar": 90.25770030153656,
+          "objective": 70.02411956365063,
+          "metrics": {
+            "unserved": 2.1193214685767034,
+            "stranded": 2.5868214685767086,
+            "reserveUnused": 0.5925000000000085,
+            "delay": 0.04629424265142083,
+            "fairness": 0.048197386617837255,
+            "recovery": 0.315000000000006,
+            "reserveUtilized": 0.4075000000000083,
+            "served": 16.820678531423564,
+            "totalDemand": 18.94000000000031
+          },
+          "worstCaseLoss": 193.9959363567829
+        }
+      },
+      "strategies": [
+        {
+          "name": "existing_fixed",
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 25.270522378277697,
+          "cvar": 90.72491324210846,
+          "objective": 70.63297899933193,
+          "metrics": {
+            "unserved": 2.126193138893607,
+            "stranded": 3.186193138893628,
+            "reserveUnused": 0,
+            "delay": 0.04754620618168047,
+            "fairness": 0.04865271904228582,
+            "recovery": 0.315000000000006,
+            "reserveUtilized": 0,
+            "served": 16.813806861106656,
+            "totalDemand": 18.94000000000031
+          },
+          "worstCaseLoss": 194.4959363567829
+        },
+        {
+          "name": "equal",
+          "allocation": [
+            10,
+            10
+          ],
+          "reserve": 0,
+          "expectedLoss": 28.13934030957345,
+          "cvar": 90.14036115764829,
+          "objective": 73.20952088839759,
+          "metrics": {
+            "unserved": 2.385922441926704,
+            "stranded": 3.4459224419267214,
+            "reserveUnused": 0,
+            "delay": 0.04687309377636863,
+            "fairness": 0.05522363041349057,
+            "recovery": 0.315000000000006,
+            "reserveUtilized": 0,
+            "served": 16.55407755807356,
+            "totalDemand": 18.94000000000031
+          },
+          "worstCaseLoss": 194.4959363567829
+        },
+        {
+          "name": "demand_proportional",
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 25.270522378277697,
+          "cvar": 90.72491324210846,
+          "objective": 70.63297899933193,
+          "metrics": {
+            "unserved": 2.126193138893607,
+            "stranded": 3.186193138893628,
+            "reserveUnused": 0,
+            "delay": 0.04754620618168047,
+            "fairness": 0.04865271904228582,
+            "recovery": 0.315000000000006,
+            "reserveUtilized": 0,
+            "served": 16.813806861106656,
+            "totalDemand": 18.94000000000031
+          },
+          "worstCaseLoss": 194.4959363567829
+        },
+        {
+          "name": "reliability_weighted",
+          "allocation": [
+            10,
+            10
+          ],
+          "reserve": 0,
+          "expectedLoss": 28.13934030957345,
+          "cvar": 90.14036115764829,
+          "objective": 73.20952088839759,
+          "metrics": {
+            "unserved": 2.385922441926704,
+            "stranded": 3.4459224419267214,
+            "reserveUnused": 0,
+            "delay": 0.04687309377636863,
+            "fairness": 0.05522363041349057,
+            "recovery": 0.315000000000006,
+            "reserveUtilized": 0,
+            "served": 16.55407755807356,
+            "totalDemand": 18.94000000000031
+          },
+          "worstCaseLoss": 194.4959363567829
+        },
+        {
+          "name": "reserve_aware_heuristic",
+          "allocation": [
+            11,
+            8
+          ],
+          "reserve": 1,
+          "expectedLoss": 24.895269412882346,
+          "cvar": 90.25770030153656,
+          "objective": 70.02411956365063,
+          "metrics": {
+            "unserved": 2.1193214685767034,
+            "stranded": 2.5868214685767086,
+            "reserveUnused": 0.5925000000000085,
+            "delay": 0.04629424265142083,
+            "fairness": 0.048197386617837255,
+            "recovery": 0.315000000000006,
+            "reserveUtilized": 0.4075000000000083,
+            "served": 16.820678531423564,
+            "totalDemand": 18.94000000000031
+          },
+          "worstCaseLoss": 193.9959363567829
+        },
+        {
+          "name": "expected_loss_optimum",
+          "allocation": [
+            11,
+            8
+          ],
+          "reserve": 1,
+          "expectedLoss": 24.895269412882346,
+          "cvar": 90.25770030153656,
+          "objective": 70.02411956365063,
+          "metrics": {
+            "unserved": 2.1193214685767034,
+            "stranded": 2.5868214685767086,
+            "reserveUnused": 0.5925000000000085,
+            "delay": 0.04629424265142083,
+            "fairness": 0.048197386617837255,
+            "recovery": 0.315000000000006,
+            "reserveUtilized": 0.4075000000000083,
+            "served": 16.820678531423564,
+            "totalDemand": 18.94000000000031
+          },
+          "worstCaseLoss": 193.9959363567829
+        },
+        {
+          "name": "risk_aware_optimum",
+          "allocation": [
+            11,
+            8
+          ],
+          "reserve": 1,
+          "expectedLoss": 24.895269412882346,
+          "cvar": 90.25770030153656,
+          "objective": 70.02411956365063,
+          "metrics": {
+            "unserved": 2.1193214685767034,
+            "stranded": 2.5868214685767086,
+            "reserveUnused": 0.5925000000000085,
+            "delay": 0.04629424265142083,
+            "fairness": 0.048197386617837255,
+            "recovery": 0.315000000000006,
+            "reserveUtilized": 0.4075000000000083,
+            "served": 16.820678531423564,
+            "totalDemand": 18.94000000000031
+          },
+          "worstCaseLoss": 193.9959363567829
+        }
+      ],
+      "riskAwareUnderperformed": [],
+      "capacityConservationChecks": 126,
+      "capacityConservationViolations": 0
+    },
+    {
+      "name": "high demand uncertainty",
+      "trainingSeed": 91123,
+      "evaluationSeed": 27247,
+      "optimizationScenarios": 400,
+      "evaluationScenarios": 800,
+      "search": {
+        "candidateCount": 126,
+        "feasibleCandidateCount": 126,
+        "complete": true,
+        "durationMs": 28.717
+      },
+      "selected": {
+        "expectedLoss": {
+          "allocation": [
+            10,
+            7
+          ],
+          "reserve": 3
+        },
+        "riskAware": {
+          "allocation": [
+            11,
+            8
+          ],
+          "reserve": 1,
+          "expectedLoss": 47.02076329981005,
+          "cvar": 148.36371760582216,
+          "objective": 121.20262210272114,
+          "metrics": {
+            "unserved": 4.191533617283347,
+            "stranded": 4.425283617283345,
+            "reserveUnused": 0.5350000000000097,
+            "delay": 0.040768471633010936,
+            "fairness": 0.08305328321362429,
+            "recovery": 0.08250000000000125,
+            "reserveUtilized": 0.46500000000000963,
+            "served": 15.039716382716918,
+            "totalDemand": 19.23125000000035
+          },
+          "worstCaseLoss": 361.2637121212121
+        }
+      },
+      "strategies": [
+        {
+          "name": "existing_fixed",
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 47.41643325273236,
+          "cvar": 146.1390486960423,
+          "objective": 120.48595760075351,
+          "metrics": {
+            "unserved": 4.202799818594135,
+            "stranded": 4.9715498185941485,
+            "reserveUnused": 0,
+            "delay": 0.042186389753914796,
+            "fairness": 0.08375623434455126,
+            "recovery": 0.08250000000000125,
+            "reserveUtilized": 0,
+            "served": 15.028450181406143,
+            "totalDemand": 19.23125000000035
+          },
+          "worstCaseLoss": 350.7517803030303
+        },
+        {
+          "name": "equal",
+          "allocation": [
+            10,
+            10
+          ],
+          "reserve": 0,
+          "expectedLoss": 49.391732604468366,
+          "cvar": 150.64258555634416,
+          "objective": 124.71302538264044,
+          "metrics": {
+            "unserved": 4.381617987252902,
+            "stranded": 5.150367987252921,
+            "reserveUnused": 0,
+            "delay": 0.04179784224112981,
+            "fairness": 0.08829453010207215,
+            "recovery": 0.08250000000000125,
+            "reserveUtilized": 0,
+            "served": 14.8496320127474,
+            "totalDemand": 19.23125000000035
+          },
+          "worstCaseLoss": 350.7526136363636
+        },
+        {
+          "name": "demand_proportional",
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 47.41643325273236,
+          "cvar": 146.1390486960423,
+          "objective": 120.48595760075351,
+          "metrics": {
+            "unserved": 4.202799818594135,
+            "stranded": 4.9715498185941485,
+            "reserveUnused": 0,
+            "delay": 0.042186389753914796,
+            "fairness": 0.08375623434455126,
+            "recovery": 0.08250000000000125,
+            "reserveUtilized": 0,
+            "served": 15.028450181406143,
+            "totalDemand": 19.23125000000035
+          },
+          "worstCaseLoss": 350.7517803030303
+        },
+        {
+          "name": "reliability_weighted",
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 47.41643325273236,
+          "cvar": 146.1390486960423,
+          "objective": 120.48595760075351,
+          "metrics": {
+            "unserved": 4.202799818594135,
+            "stranded": 4.9715498185941485,
+            "reserveUnused": 0,
+            "delay": 0.042186389753914796,
+            "fairness": 0.08375623434455126,
+            "recovery": 0.08250000000000125,
+            "reserveUtilized": 0,
+            "served": 15.028450181406143,
+            "totalDemand": 19.23125000000035
+          },
+          "worstCaseLoss": 350.7517803030303
+        },
+        {
+          "name": "reserve_aware_heuristic",
+          "allocation": [
+            11,
+            8
+          ],
+          "reserve": 1,
+          "expectedLoss": 47.02076329981005,
+          "cvar": 148.36371760582216,
+          "objective": 121.20262210272114,
+          "metrics": {
+            "unserved": 4.191533617283347,
+            "stranded": 4.425283617283345,
+            "reserveUnused": 0.5350000000000097,
+            "delay": 0.040768471633010936,
+            "fairness": 0.08305328321362429,
+            "recovery": 0.08250000000000125,
+            "reserveUtilized": 0.46500000000000963,
+            "served": 15.039716382716918,
+            "totalDemand": 19.23125000000035
+          },
+          "worstCaseLoss": 361.2637121212121
+        },
+        {
+          "name": "expected_loss_optimum",
+          "allocation": [
+            10,
+            7
+          ],
+          "reserve": 3,
+          "expectedLoss": 47.66672391707383,
+          "cvar": 153.61586049166564,
+          "objective": 124.47465416290666,
+          "metrics": {
+            "unserved": 4.2976124557658455,
+            "stranded": 3.493862455765824,
+            "reserveUnused": 1.572500000000032,
+            "delay": 0.037319527346086435,
+            "fairness": 0.08542392447866175,
+            "recovery": 0.08250000000000125,
+            "reserveUtilized": 1.4275000000000277,
+            "served": 14.933637544234436,
+            "totalDemand": 19.23125000000035
+          },
+          "worstCaseLoss": 382.2871590909091
+        },
+        {
+          "name": "risk_aware_optimum",
+          "allocation": [
+            11,
+            8
+          ],
+          "reserve": 1,
+          "expectedLoss": 47.02076329981005,
+          "cvar": 148.36371760582216,
+          "objective": 121.20262210272114,
+          "metrics": {
+            "unserved": 4.191533617283347,
+            "stranded": 4.425283617283345,
+            "reserveUnused": 0.5350000000000097,
+            "delay": 0.040768471633010936,
+            "fairness": 0.08305328321362429,
+            "recovery": 0.08250000000000125,
+            "reserveUtilized": 0.46500000000000963,
+            "served": 15.039716382716918,
+            "totalDemand": 19.23125000000035
+          },
+          "worstCaseLoss": 361.2637121212121
+        }
+      ],
+      "riskAwareUnderperformed": [
+        "existing_fixed",
+        "demand_proportional",
+        "reliability_weighted"
+      ],
+      "capacityConservationChecks": 126,
+      "capacityConservationViolations": 0
+    },
+    {
+      "name": "tight boarding deadline",
+      "trainingSeed": 91140,
+      "evaluationSeed": 27270,
+      "optimizationScenarios": 400,
+      "evaluationScenarios": 800,
+      "search": {
+        "candidateCount": 126,
+        "feasibleCandidateCount": 126,
+        "complete": true,
+        "durationMs": 41.69
+      },
+      "selected": {
+        "expectedLoss": {
+          "allocation": [
+            11,
+            8
+          ],
+          "reserve": 1
+        },
+        "riskAware": {
+          "allocation": [
+            11,
+            8
+          ],
+          "reserve": 1,
+          "expectedLoss": 22.5036308422403,
+          "cvar": 79.21537886993818,
+          "objective": 62.11132027720939,
+          "metrics": {
+            "unserved": 1.9280354146909948,
+            "stranded": 2.4305354146910014,
+            "reserveUnused": 0.5250000000000099,
+            "delay": 0.1403221732338094,
+            "fairness": 0.04354846708584998,
+            "recovery": 0.08125000000000125,
+            "reserveUtilized": 0.47500000000000986,
+            "served": 17.04446458530928,
+            "totalDemand": 18.97250000000031
+          },
+          "worstCaseLoss": 202.03799763731334
+        }
+      },
+      "strategies": [
+        {
+          "name": "existing_fixed",
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 23.33699032997618,
+          "cvar": 79.24112333516221,
+          "objective": 62.95755199755729,
+          "metrics": {
+            "unserved": 1.978923117743716,
+            "stranded": 3.0064231177437364,
+            "reserveUnused": 0,
+            "delay": 0.14429822601769007,
+            "fairness": 0.04511979137992425,
+            "recovery": 0.08125000000000125,
+            "reserveUtilized": 0,
+            "served": 16.99357688225656,
+            "totalDemand": 18.97250000000031
+          },
+          "worstCaseLoss": 202.53799763731334
+        },
+        {
+          "name": "equal",
+          "allocation": [
+            10,
+            10
+          ],
+          "reserve": 0,
+          "expectedLoss": 27.084627596811348,
+          "cvar": 82.66306100543916,
+          "objective": 68.41615809953093,
+          "metrics": {
+            "unserved": 2.318553533746197,
+            "stranded": 3.3460535337462187,
+            "reserveUnused": 0,
+            "delay": 0.14151919771653404,
+            "fairness": 0.0537501650850619,
+            "recovery": 0.08125000000000125,
+            "reserveUtilized": 0,
+            "served": 16.65394646625408,
+            "totalDemand": 18.97250000000031
+          },
+          "worstCaseLoss": 202.53799763731334
+        },
+        {
+          "name": "demand_proportional",
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 23.33699032997618,
+          "cvar": 79.24112333516221,
+          "objective": 62.95755199755729,
+          "metrics": {
+            "unserved": 1.978923117743716,
+            "stranded": 3.0064231177437364,
+            "reserveUnused": 0,
+            "delay": 0.14429822601769007,
+            "fairness": 0.04511979137992425,
+            "recovery": 0.08125000000000125,
+            "reserveUtilized": 0,
+            "served": 16.99357688225656,
+            "totalDemand": 18.97250000000031
+          },
+          "worstCaseLoss": 202.53799763731334
+        },
+        {
+          "name": "reliability_weighted",
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 23.33699032997618,
+          "cvar": 79.24112333516221,
+          "objective": 62.95755199755729,
+          "metrics": {
+            "unserved": 1.978923117743716,
+            "stranded": 3.0064231177437364,
+            "reserveUnused": 0,
+            "delay": 0.14429822601769007,
+            "fairness": 0.04511979137992425,
+            "recovery": 0.08125000000000125,
+            "reserveUtilized": 0,
+            "served": 16.99357688225656,
+            "totalDemand": 18.97250000000031
+          },
+          "worstCaseLoss": 202.53799763731334
+        },
+        {
+          "name": "reserve_aware_heuristic",
+          "allocation": [
+            11,
+            8
+          ],
+          "reserve": 1,
+          "expectedLoss": 22.5036308422403,
+          "cvar": 79.21537886993818,
+          "objective": 62.11132027720939,
+          "metrics": {
+            "unserved": 1.9280354146909948,
+            "stranded": 2.4305354146910014,
+            "reserveUnused": 0.5250000000000099,
+            "delay": 0.1403221732338094,
+            "fairness": 0.04354846708584998,
+            "recovery": 0.08125000000000125,
+            "reserveUtilized": 0.47500000000000986,
+            "served": 17.04446458530928,
+            "totalDemand": 18.97250000000031
+          },
+          "worstCaseLoss": 202.03799763731334
+        },
+        {
+          "name": "expected_loss_optimum",
+          "allocation": [
+            11,
+            8
+          ],
+          "reserve": 1,
+          "expectedLoss": 22.5036308422403,
+          "cvar": 79.21537886993818,
+          "objective": 62.11132027720939,
+          "metrics": {
+            "unserved": 1.9280354146909948,
+            "stranded": 2.4305354146910014,
+            "reserveUnused": 0.5250000000000099,
+            "delay": 0.1403221732338094,
+            "fairness": 0.04354846708584998,
+            "recovery": 0.08125000000000125,
+            "reserveUtilized": 0.47500000000000986,
+            "served": 17.04446458530928,
+            "totalDemand": 18.97250000000031
+          },
+          "worstCaseLoss": 202.03799763731334
+        },
+        {
+          "name": "risk_aware_optimum",
+          "allocation": [
+            11,
+            8
+          ],
+          "reserve": 1,
+          "expectedLoss": 22.5036308422403,
+          "cvar": 79.21537886993818,
+          "objective": 62.11132027720939,
+          "metrics": {
+            "unserved": 1.9280354146909948,
+            "stranded": 2.4305354146910014,
+            "reserveUnused": 0.5250000000000099,
+            "delay": 0.1403221732338094,
+            "fairness": 0.04354846708584998,
+            "recovery": 0.08125000000000125,
+            "reserveUtilized": 0.47500000000000986,
+            "served": 17.04446458530928,
+            "totalDemand": 18.97250000000031
+          },
+          "worstCaseLoss": 202.03799763731334
+        }
+      ],
+      "riskAwareUnderperformed": [],
+      "capacityConservationChecks": 126,
+      "capacityConservationViolations": 0
+    },
+    {
+      "name": "high risk aversion",
+      "trainingSeed": 91157,
+      "evaluationSeed": 27293,
+      "optimizationScenarios": 400,
+      "evaluationScenarios": 800,
+      "search": {
+        "candidateCount": 126,
+        "feasibleCandidateCount": 126,
+        "complete": true,
+        "durationMs": 31.656
+      },
+      "selected": {
+        "expectedLoss": {
+          "allocation": [
+            11,
+            8
+          ],
+          "reserve": 1
+        },
+        "riskAware": {
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 20.04014189717642,
+          "cvar": 68.27326374063773,
+          "objective": 156.5866693784519,
+          "metrics": {
+            "unserved": 1.6794431723197556,
+            "stranded": 2.86069317231978,
+            "reserveUnused": 0,
+            "delay": 0.048573803469529796,
+            "fairness": 0.03893469735998002,
+            "recovery": 0.10500000000000156,
+            "reserveUtilized": 0,
+            "served": 17.1393068276805,
+            "totalDemand": 18.818750000000293
+          },
+          "worstCaseLoss": 215.17766305159066
+        }
+      },
+      "strategies": [
+        {
+          "name": "existing_fixed",
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 20.04014189717642,
+          "cvar": 68.27326374063773,
+          "objective": 156.5866693784519,
+          "metrics": {
+            "unserved": 1.6794431723197556,
+            "stranded": 2.86069317231978,
+            "reserveUnused": 0,
+            "delay": 0.048573803469529796,
+            "fairness": 0.03893469735998002,
+            "recovery": 0.10500000000000156,
+            "reserveUtilized": 0,
+            "served": 17.1393068276805,
+            "totalDemand": 18.818750000000293
+          },
+          "worstCaseLoss": 215.17766305159066
+        },
+        {
+          "name": "equal",
+          "allocation": [
+            10,
+            10
+          ],
+          "reserve": 0,
+          "expectedLoss": 23.656654400446126,
+          "cvar": 74.9086637406178,
+          "objective": 173.4739818816817,
+          "metrics": {
+            "unserved": 2.0069431723197604,
+            "stranded": 3.188193172319784,
+            "reserveUnused": 0,
+            "delay": 0.04768161596952956,
+            "fairness": 0.04683313649484833,
+            "recovery": 0.10500000000000156,
+            "reserveUtilized": 0,
+            "served": 16.811806827680496,
+            "totalDemand": 18.818750000000293
+          },
+          "worstCaseLoss": 193.11956781349545
+        },
+        {
+          "name": "demand_proportional",
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 20.04014189717642,
+          "cvar": 68.27326374063773,
+          "objective": 156.5866693784519,
+          "metrics": {
+            "unserved": 1.6794431723197556,
+            "stranded": 2.86069317231978,
+            "reserveUnused": 0,
+            "delay": 0.048573803469529796,
+            "fairness": 0.03893469735998002,
+            "recovery": 0.10500000000000156,
+            "reserveUtilized": 0,
+            "served": 17.1393068276805,
+            "totalDemand": 18.818750000000293
+          },
+          "worstCaseLoss": 215.17766305159066
+        },
+        {
+          "name": "reliability_weighted",
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 20.04014189717642,
+          "cvar": 68.27326374063773,
+          "objective": 156.5866693784519,
+          "metrics": {
+            "unserved": 1.6794431723197556,
+            "stranded": 2.86069317231978,
+            "reserveUnused": 0,
+            "delay": 0.048573803469529796,
+            "fairness": 0.03893469735998002,
+            "recovery": 0.10500000000000156,
+            "reserveUtilized": 0,
+            "served": 17.1393068276805,
+            "totalDemand": 18.818750000000293
+          },
+          "worstCaseLoss": 215.17766305159066
+        },
+        {
+          "name": "reserve_aware_heuristic",
+          "allocation": [
+            11,
+            8
+          ],
+          "reserve": 1,
+          "expectedLoss": 19.34259821217765,
+          "cvar": 68.8717456545941,
+          "objective": 157.08608952136584,
+          "metrics": {
+            "unserved": 1.641943172319755,
+            "stranded": 2.263193172319767,
+            "reserveUnused": 0.5600000000000092,
+            "delay": 0.04731599096952986,
+            "fairness": 0.03767066736059066,
+            "recovery": 0.10500000000000156,
+            "reserveUtilized": 0.44000000000000905,
+            "served": 17.176806827680505,
+            "totalDemand": 18.818750000000293
+          },
+          "worstCaseLoss": 214.67766305159066
+        },
+        {
+          "name": "expected_loss_optimum",
+          "allocation": [
+            11,
+            8
+          ],
+          "reserve": 1,
+          "expectedLoss": 19.34259821217765,
+          "cvar": 68.8717456545941,
+          "objective": 157.08608952136584,
+          "metrics": {
+            "unserved": 1.641943172319755,
+            "stranded": 2.263193172319767,
+            "reserveUnused": 0.5600000000000092,
+            "delay": 0.04731599096952986,
+            "fairness": 0.03767066736059066,
+            "recovery": 0.10500000000000156,
+            "reserveUtilized": 0.44000000000000905,
+            "served": 17.176806827680505,
+            "totalDemand": 18.818750000000293
+          },
+          "worstCaseLoss": 214.67766305159066
+        },
+        {
+          "name": "risk_aware_optimum",
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 20.04014189717642,
+          "cvar": 68.27326374063773,
+          "objective": 156.5866693784519,
+          "metrics": {
+            "unserved": 1.6794431723197556,
+            "stranded": 2.86069317231978,
+            "reserveUnused": 0,
+            "delay": 0.048573803469529796,
+            "fairness": 0.03893469735998002,
+            "recovery": 0.10500000000000156,
+            "reserveUtilized": 0,
+            "served": 17.1393068276805,
+            "totalDemand": 18.818750000000293
+          },
+          "worstCaseLoss": 215.17766305159066
+        }
+      ],
+      "riskAwareUnderperformed": [],
+      "capacityConservationChecks": 126,
+      "capacityConservationViolations": 0
+    },
+    {
+      "name": "low reserve availability",
+      "trainingSeed": 91174,
+      "evaluationSeed": 27316,
+      "optimizationScenarios": 400,
+      "evaluationScenarios": 800,
+      "search": {
+        "candidateCount": 95,
+        "feasibleCandidateCount": 95,
+        "complete": true,
+        "durationMs": 30.774
+      },
+      "selected": {
+        "expectedLoss": {
+          "allocation": [
+            11,
+            9
+          ],
+          "reserve": 0
+        },
+        "riskAware": {
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 21.497258279789442,
+          "cvar": 68.1116333845767,
+          "objective": 55.553074972077795,
+          "metrics": {
+            "unserved": 1.818063903665485,
+            "stranded": 2.936813903665505,
+            "reserveUnused": 0,
+            "delay": 0.048306295054359065,
+            "fairness": 0.041596374680170425,
+            "recovery": 0.10000000000000149,
+            "reserveUtilized": 0,
+            "served": 17.063186096334814,
+            "totalDemand": 18.8812500000003
+          },
+          "worstCaseLoss": 183.75251705515234
+        }
+      },
+      "strategies": [
+        {
+          "name": "existing_fixed",
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 21.497258279789442,
+          "cvar": 68.1116333845767,
+          "objective": 55.553074972077795,
+          "metrics": {
+            "unserved": 1.818063903665485,
+            "stranded": 2.936813903665505,
+            "reserveUnused": 0,
+            "delay": 0.048306295054359065,
+            "fairness": 0.041596374680170425,
+            "recovery": 0.10000000000000149,
+            "reserveUtilized": 0,
+            "served": 17.063186096334814,
+            "totalDemand": 18.8812500000003
+          },
+          "worstCaseLoss": 183.75251705515234
+        },
+        {
+          "name": "equal",
+          "allocation": [
+            10,
+            10
+          ],
+          "reserve": 0,
+          "expectedLoss": 24.904811139634763,
+          "cvar": 75.86863158335903,
+          "objective": 62.83912693131428,
+          "metrics": {
+            "unserved": 2.1265774151101082,
+            "stranded": 3.245327415110127,
+            "reserveUnused": 0,
+            "delay": 0.04748285323357909,
+            "fairness": 0.049371933478191896,
+            "recovery": 0.10000000000000149,
+            "reserveUtilized": 0,
+            "served": 16.754672584890145,
+            "totalDemand": 18.8812500000003
+          },
+          "worstCaseLoss": 161.69177631441158
+        },
+        {
+          "name": "demand_proportional",
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 21.497258279789442,
+          "cvar": 68.1116333845767,
+          "objective": 55.553074972077795,
+          "metrics": {
+            "unserved": 1.818063903665485,
+            "stranded": 2.936813903665505,
+            "reserveUnused": 0,
+            "delay": 0.048306295054359065,
+            "fairness": 0.041596374680170425,
+            "recovery": 0.10000000000000149,
+            "reserveUtilized": 0,
+            "served": 17.063186096334814,
+            "totalDemand": 18.8812500000003
+          },
+          "worstCaseLoss": 183.75251705515234
+        },
+        {
+          "name": "reliability_weighted",
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 21.497258279789442,
+          "cvar": 68.1116333845767,
+          "objective": 55.553074972077795,
+          "metrics": {
+            "unserved": 1.818063903665485,
+            "stranded": 2.936813903665505,
+            "reserveUnused": 0,
+            "delay": 0.048306295054359065,
+            "fairness": 0.041596374680170425,
+            "recovery": 0.10000000000000149,
+            "reserveUtilized": 0,
+            "served": 17.063186096334814,
+            "totalDemand": 18.8812500000003
+          },
+          "worstCaseLoss": 183.75251705515234
+        },
+        {
+          "name": "reserve_aware_heuristic",
+          "allocation": [
+            11,
+            8
+          ],
+          "reserve": 1,
+          "expectedLoss": 24.165897691545954,
+          "cvar": 74.47463947782222,
+          "objective": 61.40321743045706,
+          "metrics": {
+            "unserved": 2.0993139036654895,
+            "stranded": 2.346813903665496,
+            "reserveUnused": 0.8712500000000025,
+            "delay": 0.04702504505435911,
+            "fairness": 0.04813483055835599,
+            "recovery": 0.10000000000000149,
+            "reserveUtilized": 0.12875000000000186,
+            "served": 16.781936096334757,
+            "totalDemand": 18.8812500000003
+          },
+          "worstCaseLoss": 172.7154800181153
+        },
+        {
+          "name": "expected_loss_optimum",
+          "allocation": [
+            11,
+            9
+          ],
+          "reserve": 0,
+          "expectedLoss": 21.550251138750706,
+          "cvar": 70.1302025451477,
+          "objective": 56.61535241132455,
+          "metrics": {
+            "unserved": 1.822881971739722,
+            "stranded": 2.9416319717397426,
+            "reserveUnused": 0,
+            "delay": 0.04837565149411181,
+            "fairness": 0.0415240733127231,
+            "recovery": 0.10000000000000149,
+            "reserveUtilized": 0,
+            "served": 17.058368028260567,
+            "totalDemand": 18.8812500000003
+          },
+          "worstCaseLoss": 172.72214668478196
+        },
+        {
+          "name": "risk_aware_optimum",
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 21.497258279789442,
+          "cvar": 68.1116333845767,
+          "objective": 55.553074972077795,
+          "metrics": {
+            "unserved": 1.818063903665485,
+            "stranded": 2.936813903665505,
+            "reserveUnused": 0,
+            "delay": 0.048306295054359065,
+            "fairness": 0.041596374680170425,
+            "recovery": 0.10000000000000149,
+            "reserveUtilized": 0,
+            "served": 17.063186096334814,
+            "totalDemand": 18.8812500000003
+          },
+          "worstCaseLoss": 183.75251705515234
+        }
+      ],
+      "riskAwareUnderperformed": [],
+      "capacityConservationChecks": 95,
+      "capacityConservationViolations": 0
+    },
+    {
+      "name": "high reserve availability",
+      "trainingSeed": 91191,
+      "evaluationSeed": 27339,
+      "optimizationScenarios": 400,
+      "evaluationScenarios": 800,
+      "search": {
+        "candidateCount": 126,
+        "feasibleCandidateCount": 126,
+        "complete": true,
+        "durationMs": 47.677
+      },
+      "selected": {
+        "expectedLoss": {
+          "allocation": [
+            9,
+            7
+          ],
+          "reserve": 4
+        },
+        "riskAware": {
+          "allocation": [
+            10,
+            7
+          ],
+          "reserve": 3,
+          "expectedLoss": 17.032262241759152,
+          "cvar": 65.41339906155329,
+          "objective": 49.7389617725358,
+          "metrics": {
+            "unserved": 1.4709577489955923,
+            "stranded": 1.3697077489955891,
+            "reserveUnused": 1.225000000000017,
+            "delay": 0.04373844757226711,
+            "fairness": 0.03275005383153961,
+            "recovery": 0.0937500000000014,
+            "reserveUtilized": 1.7750000000000323,
+            "served": 17.40529225100471,
+            "totalDemand": 18.876250000000308
+          },
+          "worstCaseLoss": 147.50062140090913
+        }
+      },
+      "strategies": [
+        {
+          "name": "existing_fixed",
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 20.183625890333065,
+          "cvar": 65.58912279421126,
+          "objective": 52.9781872874387,
+          "metrics": {
+            "unserved": 1.6997556249532706,
+            "stranded": 2.8235056249532966,
+            "reserveUnused": 0,
+            "delay": 0.048688027569075136,
+            "fairness": 0.038843980354431956,
+            "recovery": 0.0937500000000014,
+            "reserveUtilized": 0,
+            "served": 17.176494375047007,
+            "totalDemand": 18.876250000000308
+          },
+          "worstCaseLoss": 169.56789412818185
+        },
+        {
+          "name": "equal",
+          "allocation": [
+            10,
+            10
+          ],
+          "reserve": 0,
+          "expectedLoss": 23.662233587591153,
+          "cvar": 73.42006613063482,
+          "objective": 60.372266652908564,
+          "metrics": {
+            "unserved": 2.0147556249532776,
+            "stranded": 3.1385056249532997,
+            "reserveUnused": 0,
+            "delay": 0.04784245465240827,
+            "fairness": 0.046493401900149625,
+            "recovery": 0.0937500000000014,
+            "reserveUtilized": 0,
+            "served": 16.86149437504701,
+            "totalDemand": 18.876250000000308
+          },
+          "worstCaseLoss": 147.52062140090914
+        },
+        {
+          "name": "demand_proportional",
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 20.183625890333065,
+          "cvar": 65.58912279421126,
+          "objective": 52.9781872874387,
+          "metrics": {
+            "unserved": 1.6997556249532706,
+            "stranded": 2.8235056249532966,
+            "reserveUnused": 0,
+            "delay": 0.048688027569075136,
+            "fairness": 0.038843980354431956,
+            "recovery": 0.0937500000000014,
+            "reserveUtilized": 0,
+            "served": 17.176494375047007,
+            "totalDemand": 18.876250000000308
+          },
+          "worstCaseLoss": 169.56789412818185
+        },
+        {
+          "name": "reliability_weighted",
+          "allocation": [
+            12,
+            8
+          ],
+          "reserve": 0,
+          "expectedLoss": 20.183625890333065,
+          "cvar": 65.58912279421126,
+          "objective": 52.9781872874387,
+          "metrics": {
+            "unserved": 1.6997556249532706,
+            "stranded": 2.8235056249532966,
+            "reserveUnused": 0,
+            "delay": 0.048688027569075136,
+            "fairness": 0.038843980354431956,
+            "recovery": 0.0937500000000014,
+            "reserveUtilized": 0,
+            "served": 17.176494375047007,
+            "totalDemand": 18.876250000000308
+          },
+          "worstCaseLoss": 169.56789412818185
+        },
+        {
+          "name": "reserve_aware_heuristic",
+          "allocation": [
+            11,
+            8
+          ],
+          "reserve": 1,
+          "expectedLoss": 18.352369790966602,
+          "cvar": 64.74381522532607,
+          "objective": 50.72427740362964,
+          "metrics": {
+            "unserved": 1.5535056249532708,
+            "stranded": 2.253505624953282,
+            "reserveUnused": 0.4237500000000087,
+            "delay": 0.04734427756907522,
+            "fairness": 0.034872180671206524,
+            "recovery": 0.0937500000000014,
+            "reserveUtilized": 0.5762500000000088,
+            "served": 17.322744375047012,
+            "totalDemand": 18.876250000000308
+          },
+          "worstCaseLoss": 158.53759109787882
+        },
+        {
+          "name": "expected_loss_optimum",
+          "allocation": [
+            9,
+            7
+          ],
+          "reserve": 4,
+          "expectedLoss": 17.261977093388165,
+          "cvar": 67.15275726784188,
+          "objective": 50.83835572730911,
+          "metrics": {
+            "unserved": 1.50864955874948,
+            "stranded": 1.0423995587494725,
+            "reserveUnused": 1.5900000000000258,
+            "delay": 0.0416362856667864,
+            "fairness": 0.03365468790514376,
+            "recovery": 0.0937500000000014,
+            "reserveUtilized": 2.410000000000034,
+            "served": 17.36760044125082,
+            "totalDemand": 18.876250000000308
+          },
+          "worstCaseLoss": 136.4703183706061
+        },
+        {
+          "name": "risk_aware_optimum",
+          "allocation": [
+            10,
+            7
+          ],
+          "reserve": 3,
+          "expectedLoss": 17.032262241759152,
+          "cvar": 65.41339906155329,
+          "objective": 49.7389617725358,
+          "metrics": {
+            "unserved": 1.4709577489955923,
+            "stranded": 1.3697077489955891,
+            "reserveUnused": 1.225000000000017,
+            "delay": 0.04373844757226711,
+            "fairness": 0.03275005383153961,
+            "recovery": 0.0937500000000014,
+            "reserveUtilized": 1.7750000000000323,
+            "served": 17.40529225100471,
+            "totalDemand": 18.876250000000308
+          },
+          "worstCaseLoss": 147.50062140090913
+        }
+      ],
+      "riskAwareUnderperformed": [],
+      "capacityConservationChecks": 126,
+      "capacityConservationViolations": 0
+    }
+  ],
+  "sensitivity": [
+    {
+      "factor": "demand uncertainty",
+      "setting": "sigma=1.5,sigma=1.25",
+      "allocation": [
+        11,
+        8
+      ],
+      "reserve": 1,
+      "objective": 24.57652907692831,
+      "candidateCount": 126,
+      "durationMs": 36.968
+    },
+    {
+      "factor": "demand uncertainty",
+      "setting": "sigma=4.5,sigma=3.75",
+      "allocation": [
+        11,
+        8
+      ],
+      "reserve": 1,
+      "objective": 78.53873918761023,
+      "candidateCount": 126,
+      "durationMs": 46.934
+    },
+    {
+      "factor": "device failure",
+      "setting": "failure=0.19,sigma=2.5",
+      "allocation": [
+        11,
+        8
+      ],
+      "reserve": 1,
+      "objective": 71.5557164040074,
+      "candidateCount": 126,
+      "durationMs": 42.14
+    },
+    {
+      "factor": "network correlation",
+      "setting": "commonCause=0.3",
+      "allocation": [
+        12,
+        8
+      ],
+      "reserve": 0,
+      "objective": 49.30909182364631,
+      "candidateCount": 126,
+      "durationMs": 39.479
+    },
+    {
+      "factor": "risk aversion",
+      "setting": "lambda=0",
+      "allocation": [
+        10,
+        8
+      ],
+      "reserve": 2,
+      "objective": 19.522320135309933,
+      "candidateCount": 126,
+      "durationMs": 37.924
+    },
+    {
+      "factor": "risk aversion",
+      "setting": "lambda=1.5",
+      "allocation": [
+        11,
+        8
+      ],
+      "reserve": 1,
+      "objective": 115.02380061012205,
+      "candidateCount": 126,
+      "durationMs": 40.672
+    },
+    {
+      "factor": "minimum reserve",
+      "setting": "minReserve=2",
+      "allocation": [
+        10,
+        8
+      ],
+      "reserve": 2,
+      "objective": 52.21558189820302,
+      "candidateCount": 85,
+      "durationMs": 22.081
+    },
+    {
+      "factor": "fairness weight",
+      "setting": "fairnessWeight=8",
+      "allocation": [
+        11,
+        8
+      ],
+      "reserve": 1,
+      "objective": 52.07659937372467,
+      "candidateCount": 126,
+      "durationMs": 41.712
+    }
+  ],
+  "optimizerBenchmarks": [
+    {
+      "capacity": 20,
+      "scenarioCount": 100,
+      "candidateCount": 153,
+      "feasibleCandidateCount": 153,
+      "searchComplete": true,
+      "runsMs": [
+        10.419,
+        10.341,
+        14.372,
+        13.72,
+        14.205,
+        8.837,
+        11.157,
+        11.108,
+        10.275,
+        9.535,
+        9.681,
+        8.915,
+        9.699,
+        8.943,
+        13.236,
+        10.509,
+        6.657,
+        7.357,
+        6.743,
+        7.785
+      ],
+      "completedSearches": 20,
+      "failures": 0,
+      "scenarioCandidateEvaluations": 15300,
+      "memoryMb": null,
+      "memoryMeasurement": "Not isolated; omitted because process-wide RSS would include unrelated process state.",
+      "medianMs": 9.699,
+      "p95Ms": 14.205,
+      "runtime": "v22.23.2"
+    },
+    {
+      "capacity": 20,
+      "scenarioCount": 500,
+      "candidateCount": 153,
+      "feasibleCandidateCount": 153,
+      "searchComplete": true,
+      "runsMs": [
+        44.036,
+        47.592,
+        39.676,
+        39.76,
+        48.983,
+        41.412,
+        37.094,
+        36.007,
+        35.503,
+        35.735,
+        35.879,
+        36.925,
+        38.461,
+        38.548,
+        39.005,
+        35.789,
+        40.058,
+        35.359,
+        49.592,
+        49.561
+      ],
+      "completedSearches": 20,
+      "failures": 0,
+      "scenarioCandidateEvaluations": 76500,
+      "memoryMb": null,
+      "memoryMeasurement": "Not isolated; omitted because process-wide RSS would include unrelated process state.",
+      "medianMs": 38.548,
+      "p95Ms": 49.561,
+      "runtime": "v22.23.2"
+    },
+    {
+      "capacity": 40,
+      "scenarioCount": 200,
+      "candidateCount": 333,
+      "feasibleCandidateCount": 333,
+      "searchComplete": true,
+      "runsMs": [
+        43.491,
+        40.252,
+        34.641,
+        38.402,
+        40.368,
+        29.599,
+        29.497,
+        28.39,
+        28.99,
+        30.138,
+        30.313,
+        30.885,
+        31.02,
+        30.908,
+        35.075,
+        31.188,
+        50.062,
+        34.248,
+        31.865,
+        31.741
+      ],
+      "completedSearches": 20,
+      "failures": 0,
+      "scenarioCandidateEvaluations": 66600,
+      "memoryMb": null,
+      "memoryMeasurement": "Not isolated; omitted because process-wide RSS would include unrelated process state.",
+      "medianMs": 31.188,
+      "p95Ms": 43.491,
+      "runtime": "v22.23.2"
+    },
+    {
+      "capacity": 60,
+      "scenarioCount": 100,
+      "candidateCount": 513,
+      "feasibleCandidateCount": 513,
+      "searchComplete": true,
+      "runsMs": [
+        22.818,
+        22.525,
+        22.57,
+        22.755,
+        23.284,
+        22.403,
+        26.557,
+        26.689,
+        25.916,
+        23.766,
+        21.424,
+        20.884,
+        21.054,
+        21.628,
+        23.776,
+        23.864,
+        23.468,
+        23.343,
+        23.507,
+        22.948
+      ],
+      "completedSearches": 20,
+      "failures": 0,
+      "scenarioCandidateEvaluations": 51300,
+      "memoryMb": null,
+      "memoryMeasurement": "Not isolated; omitted because process-wide RSS would include unrelated process state.",
+      "medianMs": 22.948,
+      "p95Ms": 26.557,
+      "runtime": "v22.23.2"
+    }
+  ]
+}
