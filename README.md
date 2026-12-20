@@ -1,8 +1,8 @@
 # YatraSeal
 
-When a winter shuttle is cancelled, the next departure needs a passenger list that staff can trust. But one gate may be offline, leaving the operator unsure who has already boarded.
+A winter shuttle is cancelled after boarding has begun. One gate has synchronized its records, but another is offline. Before assigning a passenger a seat on a replacement shuttle, an operator needs to know whether that passenger has already boarded—and cannot assume a missing record means they have not.
 
-YatraSeal helps staff review the evidence they have, recognize what is still missing, and make an explicit decision before assigning a recovery seat. The result is a clearer record of which seats are committed and which facts remain unresolved.
+YatraSeal helps the operator review what is known, identify missing evidence and make an explicit recovery decision. Gate staff request admission for an authorized recovery right, while assurance shows committed seats, recorded admissions and unresolved evidence.
 
 **Demo video: YouTube link to be added**
 
@@ -14,7 +14,7 @@ YatraSeal helps staff review the evidence they have, recognize what is still mis
 4. The recovery gate requests an online admission decision from the service.
 5. Assurance shows central records alongside remaining uncertainty.
 
-Missing evidence does not release a seat. Advice remains separate from an actual commitment.
+A recommendation is read-only; it does not reserve a seat. Authorization rechecks the evidence and commits capacity against the selected departure’s pool. A V3 gate admission requires the online service. Durable receipts let an exact retry return its original result without creating another right or admission.
 
 ## Two demonstrated paths
 
@@ -23,27 +23,34 @@ Missing evidence does not release a seat. Advice remains separate from an actual
 
 ## Architecture
 
-![Separate gate records feed evidence review and a departure-scoped commitment; an enrolled gate requests online admission, and a separate SAM fixture uses synthetic events.](docs/assets/yatraseal-architecture.svg)
-
-*Original-gate devices keep separate local records; unsynchronized evidence remains uncertain. Recovery admission is online. The separate SAM fixture uses synthetic events and local JSON, not live AWS or DynamoDB.* [Download the 1920×1080 PNG](docs/assets/yatraseal-architecture.png).
-
-Gate staff record activity locally. When devices reconnect, their evidence can be reconciled. The operator reviews what is known and what remains unresolved before explicitly committing a recovery seat.
-
 ```mermaid
 flowchart TB
-    G["Original gates: local records"] -->|"Synchronize when connected"| E["Evidence review"]
-    E --> O["Operator authorizes recovery"]
-    O --> S["Local service: SQLite commitment"]
-    S -->|"Issue and hand off V3 right"| R["Enrolled recovery gate"]
-    R -->|"Online admission request"| T["Local service: SQLite admission transaction"]
-    T -->|"Central admission records"| A["Central assurance"]
+    subgraph V3["Local SQLite V3 recovery"]
+        subgraph Browser["Browser"]
+            Workbench["Operator workbench"]
+            Gate["Enrolled recovery gate"]
+        end
+        API["Local application API<br/>Review · Authorization · Admission · Assurance"]
+        DB[("SQLite<br/>Commitments · Admissions · Receipts")]
+        Workbench -->|"Review and authorize"| API
+        Gate -->|"Online V3 admission"| API
+        API <-->|"Central records"| DB
+        API -->|"Assurance projection"| Workbench
+    end
+
+    subgraph SAM["Separate AWS SAM local demonstration"]
+        Events["Synthetic ordinary gate events"] --> Adapter["SAM CLI / Lambda adapter"]
+        Adapter --> JSON[("Temporary local JSON")]
+    end
 ```
 
-Each supported recovery departure has a separate configured pool. Unsynchronized evidence remains uncertain and does not release capacity; advice does not commit a seat. V3 recovery admission requires the server; the original-gate evidence in the recorded browser fixture is synthetic.
+The browser workbench and enrolled gate communicate with the local application API. SQLite holds the commitments, admissions and receipts that the API uses for central assurance. The recorded recovery fixture supplies synthetic original-gate evidence; unsynchronized device evidence remains uncertain.
 
-The **separate local SAM demonstration** invokes the application through its Lambda adapter using synthetic events and temporary JSON storage. It does not use live AWS or DynamoDB.
+[Architecture and trust boundaries](docs/ARCHITECTURE.md) · [Architecture graphic SVG](docs/assets/yatraseal-architecture.svg) · [PNG](docs/assets/yatraseal-architecture.png)
 
-[Architecture and trust boundaries](docs/ARCHITECTURE.md) · [Local SAM guide](sam-local/README.md) · [Full architecture graphic](docs/assets/yatraseal-architecture.svg)
+## Technology
+
+The local application uses Node.js, a browser interface and either JSON storage or SQLite. The separate AWS SAM demonstration runs the application’s Lambda request adapter locally with synthetic ordinary-gate events and temporary JSON storage. It does not exercise DynamoDB or a live AWS deployment. See the [SAM guide](sam-local/README.md).
 
 ## Quick start
 
