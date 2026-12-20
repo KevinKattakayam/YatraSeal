@@ -1,28 +1,36 @@
 # YatraSeal
 
-A local prototype for investigating disrupted shuttle departures and managing recovery seats when gate evidence is incomplete.
+When a winter shuttle is cancelled, the next departure needs a passenger list that staff can trust. But one gate may be offline, leaving the operator unsure who has already boarded.
 
-## The problem
+YatraSeal helps staff review the evidence they have, recognize what is still missing, and make an explicit decision before assigning a recovery seat. The result is a clearer record of which seats are committed and which facts remain unresolved.
 
-A winter shuttle is cancelled after passengers may already have boarded. One gate has synchronized its records; another may still be offline. An operator needs to arrange a replacement departure, but a missing record does not prove that a passenger stayed behind—or that a seat can safely be reused.
+**Demo video: YouTube link to be added**
 
-YatraSeal brings that evidence together for review and keeps a recovery proposal separate from an actual capacity commitment.
+## How it works
 
-**Demo video:** [YouTube link to be added]
+1. Gates record boarding activity; offline records can be synchronized later.
+2. An operator reviews available and missing evidence in the Evidence Center.
+3. If the evidence supports recovery, the operator explicitly commits capacity.
+4. The recovery gate requests an online admission decision from the service.
+5. Assurance shows central records alongside remaining uncertainty.
 
-## What people can do
-
-Operators can inspect a departure in the Evidence Center, review uncertainty, and explicitly authorize, issue and hand off a recovery right. Gate staff can record ordinary boarding under the existing offline workflow or request an online V3 recovery admission. Assurance distinguishes committed capacity from centrally recorded admissions and unresolved evidence.
+Missing evidence does not release a seat. Advice remains separate from an actual commitment.
 
 ## Two demonstrated paths
 
 - **Local SQLite V3 recovery:** the production workbench, API and gate use synthetic original-gate setup to exercise authorization through online admission and assurance. In the recorded two-departure browser journey, each pool ended at **1 committed / 2 available**, with **2 central admissions**, **2 receipts**, and **0 pending events**. A consumed-original case was deferred. V3 boarding requires the server and assumes its clock. [Evidence](evidence/PUBLIC-EVIDENCE-SUMMARY.md).
 - **Local AWS SAM conflict fixture:** SAM invokes the real YatraSeal application logic through its Lambda request adapter using a temporary, synthetic **local JSON** repository. Two ordinary gate events yield **1 claim, 1 conflict and an exact retry**. This is not the V3 recovery flow, DynamoDB, or a live AWS deployment. [SAM guide](sam-local/README.md).
 
+### Architecture at a glance
+
+![Separate gate records feed operator review and a local SQLite commitment; an enrolled gate requests online admission, while a separate local SAM fixture uses synthetic events.](docs/assets/yatraseal-architecture.svg)
+
+*Original-gate devices keep separate local records; unsynchronized evidence remains uncertain. Recovery admission is online. The separate SAM fixture uses synthetic events and local JSON, not AWS or DynamoDB.* [Download the 1920×1080 PNG](docs/assets/yatraseal-architecture.png).
+
 ### Recovery: evidence to admission
 
 ```mermaid
-flowchart LR
+flowchart TD
   G[Gate-local evidence] -->|later sync and reconciliation| E[Evidence Center]
   F[Synthetic original-gate fixture] -->|test setup| E
   E -->|review and explicit action| O[Operator authorization]
@@ -47,9 +55,9 @@ Each supported recovery departure has its own configured recovery pool; a recomm
 
 ## Quick start
 
-### Run the app
+### Run the local app
 
-Use Node.js 22 and npm. From the repository root:
+**Prerequisites:** Node.js 22 and npm. From the repository root:
 
 ```bash
 npm ci --no-audit --no-fund
@@ -60,9 +68,9 @@ npm start
 
 Open `http://127.0.0.1:3000/issuer`, `/gate/A`, `/gate/B`, `/dashboard`, or `/passenger-recovery`. These example credentials are synthetic and for an isolated local demo only; enter the appropriate operator or gate token when prompted. The default **JSON-mode** server stores local state and a generated issuer key under `.local/`. Stop it with Ctrl+C. It is not the SQLite V3 fixture.
 
-### Run the recovery browser fixture
+### Reproduce the SQLite recovery browser fixture
 
-Install Chrome and the pinned Playwright client; local loopback must be available:
+**Prerequisites:** Node.js 22, npm, Chrome and local loopback. Install the pinned Playwright client, then run the fixture:
 
 ```bash
 npm install --prefix "$HOME/.local/yatraseal-browser-tools" --no-save playwright@1.57.0
@@ -71,9 +79,9 @@ YATRASEAL_CHROME_CONTEXT=1 node test/v5e3-online-http.mjs
 
 The fixture creates an isolated SQLite store plus synthetic original passes and signed gate closure/checkpoint evidence. It defaults to `/usr/bin/google-chrome`; set `CHROME_BIN` if needed. See [SQLite setup](docs/ARCHITECTURE.md) and the [demo script](DEMO.md).
 
-### Run the SAM demo
+### Run the AWS SAM local demonstration
 
-Install SAM CLI and Docker and ensure `node:22-trixie-slim` is **already cached locally**. The runtime build downloads lockfile-pinned npm dependencies; its Docker build does not pull the base image.
+**Prerequisites:** Node.js 22, npm, SAM CLI and Docker. Ensure `node:22-trixie-slim` is **already cached locally**. The runtime build downloads lockfile-pinned npm dependencies; its Docker build does not pull the base image.
 
 ```bash
 bash sam-local/build-runtime.sh

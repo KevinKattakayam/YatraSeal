@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">YatraSeal local recovery architecture</title>
+  <desc id="desc">Separate original-gate devices hold local records and synchronize later. The operator reviews central evidence and unresolved offline evidence before explicitly authorizing a departure-scoped SQLite commitment. An enrolled recovery gate sends an online V3 admission request to the local service and SQLite transaction; assurance reads central records. A separate local SAM fixture uses synthetic events and a temporary JSON repository.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#2a4351"/></marker>
+    <style>
+      .bg{fill:#f8f6f0}.ink{fill:#202d31}.navy{fill:#244354}.muted{fill:#46595d}.amber{fill:#8d4d17}.green{fill:#286548}.rule{stroke:#b5c0bb;stroke-width:2}.line{fill:none;stroke:#2a4351;stroke-width:2.5;marker-end:url(#arrow)}.outline{fill:none;stroke:#244354;stroke-width:2.5}.icon{fill:none;stroke:#244354;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.font{font-family:Arial,Helvetica,sans-serif}.title{font-size:48px;font-weight:700;letter-spacing:-1px}.sub{font-size:25px}.zone{font-size:24px;font-weight:700;letter-spacing:1.5px}.label{font-size:30px;font-weight:700}.body{font-size:25px}.small{font-size:22px}.number{font-size:24px;font-weight:700}.badge{fill:#244354}.soft{fill:#eae7de}
+    </style>
+  </defs>
+  <rect class="bg" width="1920" height="1080"/>
+  <text class="font ink title" x="65" y="70">YatraSeal <tspan class="navy">/</tspan> recovery operations</text>
+  <text class="font muted sub" x="66" y="111">Evidence first. Explicit capacity commitment. Online recovery admission.</text>
+  <path class="rule" d="M65 140 H1855"/>
+
+  <!-- Four reading-order zones -->
+  <text class="font navy zone" x="65" y="195">01  ORIGINAL GATES</text>
+  <text class="font navy zone" x="505" y="195">02  OPERATOR</text>
+  <text class="font navy zone" x="958" y="195">03  LOCAL SERVICE</text>
+  <text class="font navy zone" x="1500" y="195">04  RECOVERY GATE</text>
+  <path class="rule" d="M450 165 V690 M905 165 V690 M1455 165 V690"/>
+
+  <!-- Gate devices: separate stores -->
+  <g transform="translate(67 253)"><rect class="icon" x="0" y="0" width="45" height="62" rx="4"/><path class="icon" d="M10 15h25 M10 26h25 M16 50h13"/></g>
+  <text class="font ink label" x="132" y="279">Gate A</text><text class="font muted body" x="132" y="312">Local records</text>
+  <g transform="translate(67 373)"><rect class="icon" x="0" y="0" width="45" height="62" rx="4"/><path class="icon" d="M10 15h25 M10 26h25 M16 50h13"/></g>
+  <text class="font ink label" x="132" y="399">Gate B</text><text class="font muted body" x="132" y="432">Local records</text>
+  <text class="font ink small" x="67" y="502">Separate device stores</text><text class="font muted small" x="67" y="532">No shared IndexedDB</text>
+  <path class="line" d="M336 286 H424 V302 H478"/><path class="line" d="M336 406 H424 V390 H478"/>
+  <text class="font muted small" x="69" y="590">Synchronize later,</text><text class="font muted small" x="69" y="620">when available</text>
+
+  <!-- Operator: advice is not a commitment -->
+  <text class="font ink label" x="510" y="277">Evidence Center</text>
+  <text class="font muted body" x="510" y="317">Accepted evidence</text>
+  <text class="font amber body" x="510" y="355">Offline evidence unknown</text>
+  <path d="M510 382 H848" stroke="#b5c0bb" stroke-width="2"/>
+  <text class="font ink label" x="510" y="427">Advisory plan</text><text class="font muted body" x="510" y="462">No capacity committed</text>
+  <text class="font ink label" x="510" y="540">Explicit authorization</text><text class="font muted body" x="510" y="575">Operator decision</text>
+  <path class="line" d="M849 530 H933"/>
+
+  <!-- One server / database trust boundary -->
+  <rect class="outline" x="958" y="229" width="451" height="383" rx="3"/>
+  <text class="font navy zone" x="986" y="271">SERVER + SQLITE</text>
+  <path class="rule" d="M987 292 H1380"/>
+  <text class="font ink label" x="987" y="340">Capacity commitment</text><text class="font muted body" x="987" y="373">Selected departure pool</text>
+  <text class="font ink label" x="987" y="434">Admission transaction</text><text class="font muted body" x="987" y="467">Check right and device</text>
+  <text class="font ink label" x="987" y="528">Durable receipt</text><text class="font muted body" x="987" y="561">Exact retries retained</text>
+  <path class="line" d="M1409 345 H1478"/><text class="font muted small" x="1500" y="378">V3 handoff</text>
+  <path class="line" d="M1478 457 H1409"/><text class="font ink small" x="1500" y="427">ONLINE request</text>
+
+  <!-- Recovery gate -->
+  <g transform="translate(1503 253)"><rect class="icon" x="0" y="0" width="48" height="64" rx="4"/><path class="icon" d="M10 15h28 M10 27h28 M17 51h14"/></g>
+  <text class="font ink label" x="1573" y="279">Enrolled device</text><text class="font muted body" x="1573" y="313">V3 recovery right</text>
+  <text class="font ink body" x="1500" y="508">Device-signed challenge</text><text class="font muted body" x="1500" y="542">Server decision required</text>
+  <path class="line" d="M1183 612 V673"/>
+  <text class="font ink label" x="984" y="714">Central assurance</text><text class="font ink body" x="984" y="748">Committed · <tspan class="green">admitted</tspan><tspan class="amber"> · unresolved</tspan></text>
+  <text class="font muted small" x="65" y="714">Missing evidence does not release capacity.</text><text class="font muted small" x="65" y="746">Original-gate inputs in the browser test were synthetic.</text>
+
+  <!-- Distinct local SAM path -->
+  <path class="rule" d="M65 790 H1855"/>
+  <text class="font navy zone" x="65" y="837">LOCAL AWS SAM DEMONSTRATION</text>
+  <text class="font muted small" x="65" y="871">Local synthetic execution · separate from V3 · no live AWS or DynamoDB</text>
+  <text class="font ink body" x="65" y="935">Synthetic gate events</text><path class="line" d="M333 926 H395"/>
+  <text class="font ink body" x="418" y="935">SAM CLI / Lambda adapter</text><path class="line" d="M742 926 H804"/>
+  <text class="font ink body" x="827" y="935">Temporary local JSON</text><path class="line" d="M1105 926 H1167"/>
+  <text class="font ink body" x="1190" y="935">Claim · conflict · exact retry</text>
+  <text class="font muted small" x="65" y="1020">V2 offline recovery disabled · independent disconnected-device guarantees not established</text>
+</svg>
