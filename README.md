@@ -19,17 +19,31 @@ Operators can inspect a departure in the Evidence Center, review uncertainty, an
 - **Local SQLite V3 recovery:** the production workbench, API and gate use synthetic original-gate setup to exercise authorization through online admission and assurance. In the recorded two-departure browser journey, each pool ended at **1 committed / 2 available**, with **2 central admissions**, **2 receipts**, and **0 pending events**. A consumed-original case was deferred. V3 boarding requires the server and assumes its clock. [Evidence](evidence/PUBLIC-EVIDENCE-SUMMARY.md).
 - **Local AWS SAM conflict fixture:** SAM invokes the real YatraSeal application logic through its Lambda request adapter using a temporary, synthetic **local JSON** repository. Two ordinary gate events yield **1 claim, 1 conflict and an exact retry**. This is not the V3 recovery flow, DynamoDB, or a live AWS deployment. [SAM guide](sam-local/README.md).
 
+### Recovery: evidence to admission
+
 ```mermaid
 flowchart LR
-  O[Operator] --> W[Evidence and recovery workbench]
-  W -->|explicit commitment| S[Local service and SQLite]
-  G[Enrolled recovery gate] -->|online V3 admission| S
-  S --> A[Central assurance]
-  B[Ordinary / V1 gate] -->|offline activity; later sync| H[History and reconciliation]
-  M[Local SAM fixture] --> J[Synthetic local JSON]
+  G[Gate-local evidence] -->|later sync and reconciliation| E[Evidence Center]
+  F[Synthetic original-gate fixture] -->|test setup| E
+  E -->|review and explicit action| O[Operator authorization]
+  O -->|eligibility and pool checks| C[Local SQLite commitment]
+  C -->|issue and hand off V3 right| V[Enrolled recovery gate]
+  V -->|online V3 admission request| T[Local service and SQLite admission transaction]
+  T -->|central admission records| A[Central assurance]
 ```
 
-Ordinary/V1 gate activity can be recorded offline under its existing assumptions; the central service does not automatically know unsynchronized events. The [architecture guide](docs/ARCHITECTURE.md) explains the boundaries.
+### SAM: ordinary-boarding conflict fixture
+
+```mermaid
+flowchart LR
+  F[Synthetic ordinary gate events] --> S[Local SAM CLI]
+  S --> L[Lambda request adapter and application]
+  L --> J[Temporary local JSON repository]
+  J --> R[Claim and conflict]
+  L -->|exact retry| R
+```
+
+Each supported recovery departure has its own configured recovery pool; a recommendation does not commit a seat. Gate evidence may remain on an offline device until synchronization, so missing evidence never releases capacity. V3 admission requires the online service and an enrolled device; the browser fixture supplies synthetic original-gate evidence. The SAM fixture is separate and calls no live AWS service or DynamoDB. See the [architecture guide](docs/ARCHITECTURE.md) for the trust and transaction boundaries.
 
 ## Quick start
 
