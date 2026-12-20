@@ -4,8 +4,6 @@ A winter shuttle is cancelled after boarding has begun. One gate has synchronize
 
 YatraSeal helps the operator review what is known, identify missing evidence and make an explicit recovery decision. Gate staff request admission for an authorized recovery right, while assurance shows committed seats, recorded admissions and unresolved evidence.
 
-**Demo video: YouTube link to be added**
-
 ## How it works
 
 1. Gates record boarding activity; offline records can be synchronized later.
@@ -105,6 +103,5 @@ The final browser record included six unattributed console request-failure messa
 
 V2 offline recovery boarding is disabled because trusted offline time has not been established. Restored SQLite stores remain quarantined; inspection does not authorize release. AWS recovery is disabled. Live AWS/DynamoDB, independently disconnected-device behavior and production readiness are unverified.
 
-- [Demo and video script](DEMO.md) · [Submission handoff](SUBMISSION-HANDOFF.md) · [Write-up](docs/WRITEUP-AND-VIDEO.md)
 - [Architecture and trust boundaries](docs/ARCHITECTURE.md) · [AI and rights disclosure](docs/AI-AND-RIGHTS.md)
 - [Third-party notices](THIRD-PARTY-NOTICES.md) · [MIT license](LICENSE)
