@@ -1,67 +1,120 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
-  <title id="title">YatraSeal local recovery architecture</title>
-  <desc id="desc">Separate original-gate devices hold local records and synchronize later. The operator reviews central evidence and unresolved offline evidence before explicitly authorizing a departure-scoped SQLite commitment. An enrolled recovery gate sends an online V3 admission request to the local service and SQLite transaction; assurance reads central records. A separate local SAM fixture uses synthetic events and a temporary JSON repository.</desc>
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#2a4351"/></marker>
-    <style>
-      .bg{fill:#f8f6f0}.ink{fill:#202d31}.navy{fill:#244354}.muted{fill:#46595d}.amber{fill:#8d4d17}.green{fill:#286548}.rule{stroke:#b5c0bb;stroke-width:2}.line{fill:none;stroke:#2a4351;stroke-width:2.5;marker-end:url(#arrow)}.outline{fill:none;stroke:#244354;stroke-width:2.5}.icon{fill:none;stroke:#244354;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.font{font-family:Arial,Helvetica,sans-serif}.title{font-size:48px;font-weight:700;letter-spacing:-1px}.sub{font-size:25px}.zone{font-size:24px;font-weight:700;letter-spacing:1.5px}.label{font-size:30px;font-weight:700}.body{font-size:25px}.small{font-size:22px}.number{font-size:24px;font-weight:700}.badge{fill:#244354}.soft{fill:#eae7de}
-    </style>
-  </defs>
-  <rect class="bg" width="1920" height="1080"/>
-  <text class="font ink title" x="65" y="70">YatraSeal <tspan class="navy">/</tspan> recovery operations</text>
-  <text class="font muted sub" x="66" y="111">Evidence first. Explicit capacity commitment. Online recovery admission.</text>
-  <path class="rule" d="M65 140 H1855"/>
-
-  <!-- Four reading-order zones -->
-  <text class="font navy zone" x="65" y="195">01  ORIGINAL GATES</text>
-  <text class="font navy zone" x="505" y="195">02  OPERATOR</text>
-  <text class="font navy zone" x="958" y="195">03  LOCAL SERVICE</text>
-  <text class="font navy zone" x="1500" y="195">04  RECOVERY GATE</text>
-  <path class="rule" d="M450 165 V690 M905 165 V690 M1455 165 V690"/>
-
-  <!-- Gate devices: separate stores -->
-  <g transform="translate(67 253)"><rect class="icon" x="0" y="0" width="45" height="62" rx="4"/><path class="icon" d="M10 15h25 M10 26h25 M16 50h13"/></g>
-  <text class="font ink label" x="132" y="279">Gate A</text><text class="font muted body" x="132" y="312">Local records</text>
-  <g transform="translate(67 373)"><rect class="icon" x="0" y="0" width="45" height="62" rx="4"/><path class="icon" d="M10 15h25 M10 26h25 M16 50h13"/></g>
-  <text class="font ink label" x="132" y="399">Gate B</text><text class="font muted body" x="132" y="432">Local records</text>
-  <text class="font ink small" x="67" y="502">Separate device stores</text><text class="font muted small" x="67" y="532">No shared IndexedDB</text>
-  <path class="line" d="M336 286 H424 V302 H478"/><path class="line" d="M336 406 H424 V390 H478"/>
-  <text class="font muted small" x="69" y="590">Synchronize later,</text><text class="font muted small" x="69" y="620">when available</text>
-
-  <!-- Operator: advice is not a commitment -->
-  <text class="font ink label" x="510" y="277">Evidence Center</text>
-  <text class="font muted body" x="510" y="317">Accepted evidence</text>
-  <text class="font amber body" x="510" y="355">Offline evidence unknown</text>
-  <path d="M510 382 H848" stroke="#b5c0bb" stroke-width="2"/>
-  <text class="font ink label" x="510" y="427">Advisory plan</text><text class="font muted body" x="510" y="462">No capacity committed</text>
-  <text class="font ink label" x="510" y="540">Explicit authorization</text><text class="font muted body" x="510" y="575">Operator decision</text>
-  <path class="line" d="M849 530 H933"/>
-
-  <!-- One server / database trust boundary -->
-  <rect class="outline" x="958" y="229" width="451" height="383" rx="3"/>
-  <text class="font navy zone" x="986" y="271">SERVER + SQLITE</text>
-  <path class="rule" d="M987 292 H1380"/>
-  <text class="font ink label" x="987" y="340">Capacity commitment</text><text class="font muted body" x="987" y="373">Selected departure pool</text>
-  <text class="font ink label" x="987" y="434">Admission transaction</text><text class="font muted body" x="987" y="467">Check right and device</text>
-  <text class="font ink label" x="987" y="528">Durable receipt</text><text class="font muted body" x="987" y="561">Exact retries retained</text>
-  <path class="line" d="M1409 345 H1478"/><text class="font muted small" x="1500" y="378">V3 handoff</text>
-  <path class="line" d="M1478 457 H1409"/><text class="font ink small" x="1500" y="427">ONLINE request</text>
-
-  <!-- Recovery gate -->
-  <g transform="translate(1503 253)"><rect class="icon" x="0" y="0" width="48" height="64" rx="4"/><path class="icon" d="M10 15h28 M10 27h28 M17 51h14"/></g>
-  <text class="font ink label" x="1573" y="279">Enrolled device</text><text class="font muted body" x="1573" y="313">V3 recovery right</text>
-  <text class="font ink body" x="1500" y="508">Device-signed challenge</text><text class="font muted body" x="1500" y="542">Server decision required</text>
-  <path class="line" d="M1183 612 V673"/>
-  <text class="font ink label" x="984" y="714">Central assurance</text><text class="font ink body" x="984" y="748">Committed · <tspan class="green">admitted</tspan><tspan class="amber"> · unresolved</tspan></text>
-  <text class="font muted small" x="65" y="714">Missing evidence does not release capacity.</text><text class="font muted small" x="65" y="746">Original-gate inputs in the browser test were synthetic.</text>
-
-  <!-- Distinct local SAM path -->
-  <path class="rule" d="M65 790 H1855"/>
-  <text class="font navy zone" x="65" y="837">LOCAL AWS SAM DEMONSTRATION</text>
-  <text class="font muted small" x="65" y="871">Local synthetic execution · separate from V3 · no live AWS or DynamoDB</text>
-  <text class="font ink body" x="65" y="935">Synthetic gate events</text><path class="line" d="M333 926 H395"/>
-  <text class="font ink body" x="418" y="935">SAM CLI / Lambda adapter</text><path class="line" d="M742 926 H804"/>
-  <text class="font ink body" x="827" y="935">Temporary local JSON</text><path class="line" d="M1105 926 H1167"/>
-  <text class="font ink body" x="1190" y="935">Claim · conflict · exact retry</text>
-  <text class="font muted small" x="65" y="1020">V2 offline recovery disabled · independent disconnected-device guarantees not established</text>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 2.42.4 (0)
+ -->
+<!-- Title: YatraSeal Pages: 1 -->
+<svg width="839pt" height="544pt"
+ viewBox="0.00 0.00 839.40 543.90" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(25.2 518.7)">
+<title>YatraSeal</title>
+<polygon fill="white" stroke="transparent" points="-25.2,25.2 -25.2,-518.7 814.2,-518.7 814.2,25.2 -25.2,25.2"/>
+<text text-anchor="middle" x="394.5" y="-471.9" font-family="Helvetica,sans-Serif" font-size="22.00" fill="#15364a">YatraSeal | Local recovery architecture</text>
+<g id="clust1" class="cluster">
+<title>cluster_browser</title>
+<path fill="white" stroke="#cbdad8" d="M20,-364.5C20,-364.5 521,-364.5 521,-364.5 527,-364.5 533,-370.5 533,-376.5 533,-376.5 533,-441.5 533,-441.5 533,-447.5 527,-453.5 521,-453.5 521,-453.5 20,-453.5 20,-453.5 14,-453.5 8,-447.5 8,-441.5 8,-441.5 8,-376.5 8,-376.5 8,-370.5 14,-364.5 20,-364.5"/>
+<text text-anchor="middle" x="270.5" y="-439.9" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00" fill="#15364a">BROWSER</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_service</title>
+<path fill="white" stroke="#cbdad8" d="M40,-119C40,-119 406,-119 406,-119 412,-119 418,-125 418,-131 418,-131 418,-320.5 418,-320.5 418,-326.5 412,-332.5 406,-332.5 406,-332.5 40,-332.5 40,-332.5 34,-332.5 28,-326.5 28,-320.5 28,-320.5 28,-131 28,-131 28,-125 34,-119 40,-119"/>
+<text text-anchor="middle" x="223" y="-318.9" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00" fill="#15364a">LOCAL SERVICE</text>
+</g>
+<g id="clust4" class="cluster">
+<title>cluster_sam</title>
+<path fill="white" stroke="#d4dfe0" d="M137,-8C137,-8 769,-8 769,-8 775,-8 781,-14 781,-20 781,-20 781,-85 781,-85 781,-91 775,-97 769,-97 769,-97 137,-97 137,-97 131,-97 125,-91 125,-85 125,-85 125,-20 125,-20 125,-14 131,-8 137,-8"/>
+<text text-anchor="middle" x="453" y="-83.4" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00" fill="#15364a">SEPARATE LOCAL AWS SAM DEMO</text>
+</g>
+<!-- workbench -->
+<g id="node1" class="node">
+<title>workbench</title>
+<path fill="#eff6f5" stroke="#5a8b8a" d="M272,-424.5C272,-424.5 28,-424.5 28,-424.5 22,-424.5 16,-418.5 16,-412.5 16,-412.5 16,-384.5 16,-384.5 16,-378.5 22,-372.5 28,-372.5 28,-372.5 272,-372.5 272,-372.5 278,-372.5 284,-378.5 284,-384.5 284,-384.5 284,-412.5 284,-412.5 284,-418.5 278,-424.5 272,-424.5"/>
+<text text-anchor="middle" x="150" y="-402.3" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#17384b">Operator workbench</text>
+<text text-anchor="middle" x="150" y="-387.3" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#17384b">Evidence review and authorization</text>
+</g>
+<!-- api -->
+<g id="node3" class="node">
+<title>api</title>
+<path fill="#d9eeea" stroke="#5a8b8a" d="M398,-303.5C398,-303.5 48,-303.5 48,-303.5 42,-303.5 36,-297.5 36,-291.5 36,-291.5 36,-263.5 36,-263.5 36,-257.5 42,-251.5 48,-251.5 48,-251.5 398,-251.5 398,-251.5 404,-251.5 410,-257.5 410,-263.5 410,-263.5 410,-291.5 410,-291.5 410,-297.5 404,-303.5 398,-303.5"/>
+<text text-anchor="middle" x="223" y="-281.3" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#17384b">Application API</text>
+<text text-anchor="middle" x="223" y="-266.3" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#17384b">Eligibility, commitment, admission and assurance</text>
+</g>
+<!-- workbench&#45;&gt;api -->
+<g id="edge2" class="edge">
+<title>workbench&#45;&gt;api</title>
+<path fill="none" stroke="#607d86" d="M165.48,-372.26C176.66,-354.04 191.83,-329.31 203.78,-309.83"/>
+<polygon fill="#607d86" stroke="#607d86" points="205.97,-310.95 207.54,-303.7 201.79,-308.39 205.97,-310.95"/>
+<text text-anchor="middle" x="225" y="-343.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#385862">operator actions</text>
+</g>
+<!-- gate -->
+<g id="node2" class="node">
+<title>gate</title>
+<path fill="#eff6f5" stroke="#5a8b8a" d="M513,-424.5C513,-424.5 331,-424.5 331,-424.5 325,-424.5 319,-418.5 319,-412.5 319,-412.5 319,-384.5 319,-384.5 319,-378.5 325,-372.5 331,-372.5 331,-372.5 513,-372.5 513,-372.5 519,-372.5 525,-378.5 525,-384.5 525,-384.5 525,-412.5 525,-412.5 525,-418.5 519,-424.5 513,-424.5"/>
+<text text-anchor="middle" x="422" y="-402.3" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#17384b">Enrolled recovery gate</text>
+<text text-anchor="middle" x="422" y="-387.3" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#17384b">Online admission request</text>
+</g>
+<!-- gate&#45;&gt;api -->
+<g id="edge3" class="edge">
+<title>gate&#45;&gt;api</title>
+<path fill="none" stroke="#607d86" d="M379.8,-372.26C348.01,-353.25 304.37,-327.16 271.21,-307.33"/>
+<polygon fill="#607d86" stroke="#607d86" points="272.41,-305.19 265.14,-303.7 269.89,-309.4 272.41,-305.19"/>
+<text text-anchor="middle" x="375" y="-343.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#385862">online request</text>
+</g>
+<!-- api&#45;&gt;workbench -->
+<g id="edge4" class="edge">
+<title>api&#45;&gt;workbench</title>
+<path fill="none" stroke="#607d86" d="M410.17,-299.91C441.34,-310.72 457.24,-327 435,-351.5 424.95,-362.58 315.78,-362.18 301,-364.5 288.92,-366.4 276.36,-368.67 263.87,-371.11"/>
+<polygon fill="#607d86" stroke="#607d86" points="263.33,-368.72 256.94,-372.49 264.28,-373.53 263.33,-368.72"/>
+<text text-anchor="middle" x="466" y="-343.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#385862">assurance</text>
+</g>
+<!-- db -->
+<g id="node4" class="node">
+<title>db</title>
+<path fill="#edf3f8" stroke="#5a8b8a" d="M374.5,-191.8C374.5,-195.36 306.6,-198.25 223,-198.25 139.4,-198.25 71.5,-195.36 71.5,-191.8 71.5,-191.8 71.5,-133.7 71.5,-133.7 71.5,-130.14 139.4,-127.25 223,-127.25 306.6,-127.25 374.5,-130.14 374.5,-133.7 374.5,-133.7 374.5,-191.8 374.5,-191.8"/>
+<path fill="none" stroke="#5a8b8a" d="M374.5,-191.8C374.5,-188.24 306.6,-185.34 223,-185.34 139.4,-185.34 71.5,-188.24 71.5,-191.8"/>
+<text text-anchor="middle" x="223" y="-166.55" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#17384b">SQLite</text>
+<text text-anchor="middle" x="223" y="-151.55" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#17384b">Commitments, admissions and receipts</text>
+</g>
+<!-- api&#45;&gt;db -->
+<g id="edge1" class="edge">
+<title>api&#45;&gt;db</title>
+<path fill="none" stroke="#607d86" d="M223,-244.26C223,-232.31 223,-218.58 223,-205.87"/>
+<polygon fill="#607d86" stroke="#607d86" points="220.55,-244.48 223,-251.48 225.45,-244.48 220.55,-244.48"/>
+<polygon fill="#607d86" stroke="#607d86" points="225.45,-205.54 223,-198.54 220.55,-205.54 225.45,-205.54"/>
+<text text-anchor="middle" x="280.5" y="-222.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#385862">transaction and records</text>
+</g>
+<!-- events -->
+<g id="node5" class="node">
+<title>events</title>
+<path fill="#eff6f5" stroke="#5a8b8a" d="M301,-60.5C301,-60.5 145,-60.5 145,-60.5 139,-60.5 133,-54.5 133,-48.5 133,-48.5 133,-35.5 133,-35.5 133,-29.5 139,-23.5 145,-23.5 145,-23.5 301,-23.5 301,-23.5 307,-23.5 313,-29.5 313,-35.5 313,-35.5 313,-48.5 313,-48.5 313,-54.5 307,-60.5 301,-60.5"/>
+<text text-anchor="middle" x="223" y="-38.3" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#17384b">Synthetic gate events</text>
+</g>
+<!-- db&#45;&gt;events -->
+<!-- sam -->
+<g id="node6" class="node">
+<title>sam</title>
+<path fill="#eff6f5" stroke="#5a8b8a" d="M513.5,-68C513.5,-68 394.5,-68 394.5,-68 388.5,-68 382.5,-62 382.5,-56 382.5,-56 382.5,-28 382.5,-28 382.5,-22 388.5,-16 394.5,-16 394.5,-16 513.5,-16 513.5,-16 519.5,-16 525.5,-22 525.5,-28 525.5,-28 525.5,-56 525.5,-56 525.5,-62 519.5,-68 513.5,-68"/>
+<text text-anchor="middle" x="454" y="-45.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#17384b">SAM CLI</text>
+<text text-anchor="middle" x="454" y="-30.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#17384b">Lambda adapter</text>
+</g>
+<!-- events&#45;&gt;sam -->
+<g id="edge5" class="edge">
+<title>events&#45;&gt;sam</title>
+<path fill="none" stroke="#607d86" d="M313.23,-42C333.9,-42 354.57,-42 375.23,-42"/>
+<polygon fill="#607d86" stroke="#607d86" points="375.24,-44.45 382.24,-42 375.24,-39.55 375.24,-44.45"/>
+</g>
+<!-- json -->
+<g id="node7" class="node">
+<title>json</title>
+<path fill="#edf3f8" stroke="#5a8b8a" d="M773,-62.76C773,-65.31 733.11,-67.38 684,-67.38 634.89,-67.38 595,-65.31 595,-62.76 595,-62.76 595,-21.24 595,-21.24 595,-18.69 634.89,-16.62 684,-16.62 733.11,-16.62 773,-18.69 773,-21.24 773,-21.24 773,-62.76 773,-62.76"/>
+<path fill="none" stroke="#5a8b8a" d="M773,-62.76C773,-60.22 733.11,-58.15 684,-58.15 634.89,-58.15 595,-60.22 595,-62.76"/>
+<text text-anchor="middle" x="684" y="-38.3" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#17384b">Temporary local JSON</text>
+</g>
+<!-- sam&#45;&gt;json -->
+<g id="edge6" class="edge">
+<title>sam&#45;&gt;json</title>
+<path fill="none" stroke="#607d86" d="M525.88,-42C546.41,-42 566.95,-42 587.48,-42"/>
+<polygon fill="#607d86" stroke="#607d86" points="587.75,-44.45 594.75,-42 587.75,-39.55 587.75,-44.45"/>
+</g>
+</g>
 </svg>

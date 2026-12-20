@@ -21,30 +21,9 @@ A recommendation is read-only; it does not reserve a seat. Authorization recheck
 
 ## Architecture
 
-```mermaid
-flowchart TB
-    subgraph V3["Local SQLite V3 recovery"]
-        subgraph Browser["Browser"]
-            Workbench["Operator workbench"]
-            Gate["Enrolled recovery gate"]
-        end
-        API["Local application API<br/>Review · Authorization · Admission · Assurance"]
-        DB[("SQLite<br/>Commitments · Admissions · Receipts")]
-        Workbench -->|"Review and authorize"| API
-        Gate -->|"Online V3 admission"| API
-        API <-->|"Central records"| DB
-        API -->|"Assurance projection"| Workbench
-    end
+![YatraSeal local recovery architecture](docs/assets/yatraseal-architecture.png)
 
-    subgraph SAM["Separate AWS SAM local demonstration"]
-        Events["Synthetic ordinary gate events"] --> Adapter["SAM CLI / Lambda adapter"]
-        Adapter --> JSON[("Temporary local JSON")]
-    end
-```
-
-The browser workbench and enrolled gate communicate with the local application API. SQLite holds the commitments, admissions and receipts that the API uses for central assurance. The recorded recovery fixture supplies synthetic original-gate evidence; unsynchronized device evidence remains uncertain.
-
-[Architecture and trust boundaries](docs/ARCHITECTURE.md) · [Architecture graphic SVG](docs/assets/yatraseal-architecture.svg) · [PNG](docs/assets/yatraseal-architecture.png)
+The main flow shows the operator workbench and enrolled recovery gate calling the local application API, with SQLite storing commitments, admissions and receipts. Gate admission in this V3 flow requires the service online. The separate SAM lane uses synthetic ordinary-gate events and temporary local JSON; it is not a live AWS or DynamoDB deployment. [Open the editable SVG](docs/assets/yatraseal-architecture.svg) · [Architecture and trust boundaries](docs/ARCHITECTURE.md)
 
 ## Technology
 
